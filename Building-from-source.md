@@ -1,5 +1,5 @@
 # Projects
-There are a number of projects in the wmaop space that make up the testing solution.   Generally, if the project begins with OrgWmAOP... then its a package for deployment on IS.   the other lowercase projects are Java source for functionality.
+There are a number of projects in the wmaop space that make up the testing solution.   Generally, if the project begins with OrgWmAOP... then its a package for deployment on IS.   The other lowercase projects are Java source for functionality.
 
 The projects consist of:
 * wm-aop  -  This is the core API framework that hooks into the IS service execution process and provides the functionality for mocking

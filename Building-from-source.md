@@ -1,0 +1,25 @@
+# Projects
+There are a number of projects in the wmaop space that make up the testing solution.   Generally, if the project begins with OrgWmAOP... then its a package for deployment on IS.   the other lowercase projects are Java source for functionality.
+
+The projects consist of:
+* wm-aop  -  This is the core API framework that hooks into the IS service execution process and provides the functionality for mocking
+* wm-aop-util  - Common utilities that provide functionality such as exposing the pipeline for conditional expressions
+* wm-parent  - The parent project that has version information and build control, needed by all wm-* java projects
+* wm-jbehave  - Interfacing code for the JBehave runtime execution of tests and interaction with the services in the OrgWmAOP IS package
+* OrgWmAOP  - IS Package that exposes the wm-aop API as a set of Flow/RESTful services
+* OrgWmAOPTest  - IS Package used when testing wm-jbehave and running the test stories to execute full functionality (Unit testing the unit testing framework!)
+* OrgWmAOPSample  - An IS Package with testing samples in it as a point for getting started in understanding options when writing your own tests
+
+# Dependencies
+In the current version, there are wM jar dependencies during build that you need to register locally
+* wm-isclient
+* wm-isserver
+* deployer-api
+* wm-g11nutils
+* client-api
+* wsstack-commons
+Details found in the pom.xml files
+
+# Execution
+For building each of the projects, see their relevant wiki pages for specific details
+

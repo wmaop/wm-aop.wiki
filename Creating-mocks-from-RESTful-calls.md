@@ -86,8 +86,10 @@ Each time the capture is executed, a count is appended to the file name so that 
 # An example conditional mock
 This example shows the ability to have multiple when conditions and a default behaviour if none of the conditions apply.
 An example, simple service.  rootSvc calls svcA -> svcB -> svcC in sequence
+![Mock services found in the OrgWmAOPTest package](images/mockServices.png)
 
 Output from it is a letter per service and an indicator that svcC has detected svcB has run:
+![Output when executing rootSvc](images/mockServiceOutput)
 
 We can create a mock of svcB by posting the following to /rest/org/wmaop/define/scenario
 ````
@@ -128,5 +130,7 @@ We can create a mock of svcB by posting the following to /rest/org/wmaop/define/
 </scenario>
 ````
 Without any value in the input variable the 'default' will fire and the output from the service will be:
+![Default output when mock doesnt fire](images/mockDefaultResult.png)
 
 When the input variable is set to 1 we get the first condition executing:
+![Result when mock executes](images/mockFireResult.png)

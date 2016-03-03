@@ -1,18 +1,17 @@
 # Enabling testing from Ready!API et al
 The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from Ready!API.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, its possible to define a scenario which is similar to that which is offered in JBehave.
 
-To register a scenario, call your server with a POST to:  _/rest/org/wmaop/define/scenario_   e.g:   _http://ldvdevin03:5555/rest/org/wmaop/define/scenario_
+To register a scenario, call your server with a POST to:  _/rest/org/wmaop/define/scenario_   e.g:   _http://localhost:5555/rest/org/wmaop/define/scenario_
 
 Use the definitions below to describe the scenario functionality and the individual calls to unregister a scenario or reset the mocking.
  
-Note that you must have performed the _Installation of AOP framework within Integration Server  in order to use this functionality.
+Note that you must have performed the installation of the wm-aop framework within Integration Server in order to use this functionality, not just deployed the OrgWmAOP IS package.
 
-# Resetting and unregistering
-To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to /rest/org/wmaop/reset
-
-To unregister a single scenario, make a DELETE request with /rest/org/wmaop/define/scenario/<<scenario id>>   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
-
-Disable mocking without unregistering with a GET call to  /rest/org/wmaop/enabled/false  Reenable with _/rest/org/wmaop/enabled/true_   and see the current state with /rest/org/wmaop/enabled
+# Resetting and unregistering mocks and scenarios
+* To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to /rest/org/wmaop/reset
+* To unregister a single scenario, make a DELETE request with /rest/org/wmaop/define/scenario/<<scenario id>>   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
+* Disable mocking without unregistering with a GET call to  /rest/org/wmaop/enabled/false
+* Reenable with _/rest/org/wmaop/enabled/true_   and see the current state with /rest/org/wmaop/enabled
 
 When writing tests in Ready!API it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step.
 
@@ -47,7 +46,8 @@ In addition conditions can be applied such that the service interception only ap
 
 # When conditions
 One or more when elements can appear in the scenario.   They are executed in order and each can have an optional condition attribute.   The condition must be a valid JEXL expression.   See Pipeline expressions using JEXL for more details.
-If no condition is required, Ie always do something such as returning a fixed value from a mock, then the condition attribute is not required.   Not specifying the condition is also useful as an 'else' clause where a number of when elements describe various tests and if all dont suceed then some default behaviour is required.   The example further down shows this in detail.
+If no condition is required, Ie always do something such as returning a fixed value from a mock, then the condition attribute is not required.   Not specifying the condition is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.   The example further down shows this in detail.
+
 The id provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.
 
 # Then making something happen

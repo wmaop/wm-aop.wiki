@@ -85,10 +85,11 @@ Each time the capture is executed, a count is appended to the file name so that 
 
 # An example conditional mock
 This example shows the ability to have multiple when conditions and a default behaviour if none of the conditions apply.
-An example, simple service.  rootSvc calls svcA -> svcB -> svcC in sequence
+An example, simple service which can be found in OrgWmAOPTest is  _rootSvc_ which sequentially calls svcA -> svcB -> svcC 
+
 ![Mock services found in the OrgWmAOPTest package](images/mockServices.png)
 
-Output from it is a letter per service and an indicator that svcC has detected svcB has run:
+Output from sub-service is a letter per service and an indicator that svcC has detected svcB has run:
 ![Output when executing rootSvc](images/mockServiceOutput.png)
 
 We can create a mock of svcB by posting the following to /rest/org/wmaop/define/scenario

@@ -1,0 +1,132 @@
+# Enabling testing from Ready!API et al
+The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from Ready!API.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, its possible to define a scenario which is similar to that which is offered in JBehave.
+
+To register a scenario, call your server with a POST to:  _/rest/org/wmaop/define/scenario_   e.g:   _http://ldvdevin03:5555/rest/org/wmaop/define/scenario_
+
+Use the definitions below to describe the scenario functionality and the individual calls to unregister a scenario or reset the mocking.
+ 
+Note that you must have performed the _Installation of AOP framework within Integration Server  in order to use this functionality.
+
+# Resetting and unregistering
+To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to /rest/org/wmaop/reset
+
+To unregister a single scenario, make a DELETE request with /rest/org/wmaop/define/scenario/<<scenario id>>   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
+
+Disable mocking without unregistering with a GET call to  /rest/org/wmaop/enabled/false  Reenable with _/rest/org/wmaop/enabled/true_   and see the current state with /rest/org/wmaop/enabled
+
+When writing tests in Ready!API it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step.
+
+# Defining the inputs
+Mocks are created with a Behaviour Driven approach to their declaration.   Each scenario details the given service which will be intercepted and when the condition occurs then the return is a IData.   Its also possible that when there is no condition there is a default return.
+The XML structure is:
+<scenario id="... scenario identifier...">
+    <given>
+        ...service..
+    </given>
+    <when id="...when identifier..." condition="... a condition ...">
+        <then>
+            ...perform some task...  return... etc...
+        </then>
+    </when>
+</scenario>
+The schema for the structure is in the attached bddSchema.xsd
+
+# Specifying the service
+In detail, the options for the service are:
+````
+<service intercepted="...intercept point...">serviceName</service>
+````
+The intercepted attribute can be one of three values:
+* before - The interception occurs before the service.  The service named is not replaced and is called after any of the when/then values execute.  This allows for data to be inserted in the pipeline before a service is called (Eg to change the behaviour of the service) or some other action to occur, e.g. capture the pipeline
+* invoke - This will replace the named service with the functionality in the when/then.   The service is not called.
+* after - The functionality in the when/return is called after the service.  Any pipeline values the service has created are available.   This can be used to change the values returned by a service or capture its output.
+
+The _serviceName_ should be the regular format, copy'n'pasted from Designer, e.g.  _wm.tn.delivery:getRegisteredService_
+
+In addition conditions can be applied such that the service interception only applies when the condition evaluates as true.
+
+# When conditions
+One or more when elements can appear in the scenario.   They are executed in order and each can have an optional condition attribute.   The condition must be a valid JEXL expression.   See Pipeline expressions using JEXL for more details.
+If no condition is required, Ie always do something such as returning a fixed value from a mock, then the condition attribute is not required.   Not specifying the condition is also useful as an 'else' clause where a number of when elements describe various tests and if all dont suceed then some default behaviour is required.   The example further down shows this in detail.
+The id provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.
+
+# Then making something happen
+The then  section of the scenario specifies what should happen.   Only one element can exist per then but multiple then elements can exist within a when to allow different things to happen, e.g. capture the pipeline and return some new content.
+
+## Inserting data in the pipeline
+Using the return element, IData can be inserted into the pipeline (if before/after specified as the intercepted element) or be used to replace the content of the service (If intercepted as 'invoke').   Note that IData must be encapsulated with a CDATA declaration.   Any existing values with the same name in the pipeline will be overwritten.
+````
+<then>
+    <return><![CDATA[<IDataXMLCoder version="1.0">
+        <record javaclass="com.wm.data.ISMemDataImpl">
+            <value name="first">alpha</value>
+            <value name="second">beta</value>
+        </record></IDataXMLCoder>]]>
+    </return>
+</then>
+````
+
+## Throwing an exception
+In some cases it may be required for a mocked service to throw an exception.   Use the throw element and specify the java exception class:
+````
+<then>
+    <throw>java.lang.Exception</throw>
+</then>
+````
+
+## Capturing the pipeline
+Contents of the pipeline can be saved to file using the pipelineCapture element and specifying a location for the files:
+````
+<then>
+    <pipelineCapture>directorytarget/pipelinefile.xml</pipelineCapture>
+</then>
+````
+Each time the capture is executed, a count is appended to the file name so that the example above would be _pipelinefile-1.xml_ then _pipelinefile-2.xml_, etc    The ensures that captures are not overwritten.   Note that when the scenario is unregistered, registered again or the AOP framework reset then the count will always commence from 1 and will overwrite the files.   Run your scenario, capture the output then move the files to another location to retain them.
+
+# An example conditional mock
+This example shows the ability to have multiple when conditions and a default behaviour if none of the conditions apply.
+An example, simple service.  rootSvc calls svcA -> svcB -> svcC in sequence
+
+Output from it is a letter per service and an indicator that svcC has detected svcB has run:
+
+We can create a mock of svcB by posting the following to /rest/org/wmaop/define/scenario
+````
+<scenario id="Test Aspect">
+    <given>
+        <service intercepted="invoke">org.wmaop.test.services:svcB</service>
+    </given>
+    <when id="input 1" condition="input == 1">
+        <then>
+            <return><![CDATA[<IDataXMLCoder version="1.0">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="apple">alpha</value>
+                </record>
+            </IDataXMLCoder>]]>
+            </return>
+        </then>
+    </when>
+    <when id="input 2" condition="input == 2">
+        <then>
+            <return><![CDATA[<IDataXMLCoder version="1.0">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+                <value name="apple">beta</value>
+            </record>
+        </IDataXMLCoder>]]>
+        </return>
+        </then>
+    </when>
+    <when id="default">
+        <then>
+            <return><![CDATA[<IDataXMLCoder version="1.0">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+                <value name="apple">gamma</value>
+            </record>
+        </IDataXMLCoder>]]>
+        </return>
+        </then>
+    </when>
+</scenario>
+````
+Without any value in the input variable the 'default' will fire and the output from the service will be:
+
+When the input variable is set to 1 we get the first condition executing:

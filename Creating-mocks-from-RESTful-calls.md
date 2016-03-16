@@ -16,7 +16,8 @@ Note that you must have performed the installation of the wm-aop framework withi
 When writing tests in Ready!API it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step.
 
 # Defining the inputs
-Mocks are created with a Behaviour Driven approach to their declaration.   Each scenario details the given service which will be intercepted and when the condition occurs then the return is a IData.   Its also possible that when there is no condition there is a default return.
+Mocks are created with a Behaviour Driven approach to their declaration.   Each scenario details the _given_ service which will be intercepted and _when_ the condition occurs _then_ the mock returns data to the pipeline.   Its also possible for default behaviour to happen when there is no condition or match occurs.
+
 The XML structure is:
 ````
 <scenario id="... scenario identifier...">
@@ -34,7 +35,7 @@ The XML structure is:
 The schema for the structure is [located in bddSchema.xsd](https://raw.githubusercontent.com/wmaop/wm-aop/master/src/main/xsd/bddSchema.xsd)
 
 # Specifying the service
-In detail, the options for the service are:
+In detail, the options for the _given_ service are:
 ````
 <service intercepted="...intercept point...">serviceName</service>
 ````
@@ -43,9 +44,22 @@ The intercepted attribute can be one of three values:
 * invoke - This will replace the named service with the functionality in the when/then.   The service is not called.
 * after - The functionality in the when/return is called after the service.  Any pipeline values the service has created are available.   This can be used to change the values returned by a service or capture its output.
 
-The _serviceName_ should be the regular format, copy'n'pasted from Designer, e.g.  _wm.tn.delivery:getRegisteredService_
+The _serviceName_ should be the regular format, copy'n'pasted from Designer, e.g.  the service _wm.tn.delivery:getRegisteredService_ would be represented as a mock fired in place of the original with the declaration:
 
-In addition conditions can be applied such that the service interception only applies when the condition evaluates as true.
+````
+    <given>
+        <service intercepted="invoke">wm.tn.delivery:getRegisteredService</service>
+    </given>
+````
+
+In addition conditions can be applied such that the service interception only applies when the condition evaluates as true.  This can be used to only apply the mock when the condition applies otherwise use the real service.
+
+````
+    <given>
+        <service intercepted="invoke">org.wmaop.foo:bar</service>
+        <when id="triggerWhenTwoFoos" condition="foo == 2"/>
+    </given>
+````
 
 # When conditions
 One or more when elements can appear in the scenario.   They are executed in order and each can have an optional condition attribute.   The condition must be a valid JEXL expression.   See Pipeline expressions using JEXL for more details.

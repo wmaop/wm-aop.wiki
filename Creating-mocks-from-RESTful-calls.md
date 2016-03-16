@@ -1,7 +1,7 @@
 # Enabling testing from Ready!API et al
 The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from Ready!API.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, its possible to define a scenario which is similar to that which is offered in JBehave.
 
-To register a scenario, call your server with a POST to:  _/rest/org/wmaop/define/scenario_   e.g:   _http://localhost:5555/rest/org/wmaop/define/scenario_
+To register a scenario, call your server with a POST to:  ``/rest/org/wmaop/define/scenario``   e.g:   ``http://localhost:5555/rest/org/wmaop/define/scenario``
 
 Use the definitions below to describe the scenario functionality and the individual calls to unregister a scenario or reset the mocking.
  

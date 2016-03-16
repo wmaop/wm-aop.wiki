@@ -18,6 +18,7 @@ When writing tests in Ready!API it is good practice to send a _/rest/org/wmaop/r
 # Defining the inputs
 Mocks are created with a Behaviour Driven approach to their declaration.   Each scenario details the given service which will be intercepted and when the condition occurs then the return is a IData.   Its also possible that when there is no condition there is a default return.
 The XML structure is:
+````
 <scenario id="... scenario identifier...">
     <given>
         ...service..
@@ -28,7 +29,9 @@ The XML structure is:
         </then>
     </when>
 </scenario>
-The schema for the structure is in the attached bddSchema.xsd
+````
+
+The schema for the structure is [located in bddSchema.xsd](https://raw.githubusercontent.com/wmaop/wm-aop/master/src/main/xsd/bddSchema.xsd)
 
 # Specifying the service
 In detail, the options for the service are:
@@ -90,6 +93,7 @@ An example, simple service which can be found in OrgWmAOPTest is  _rootSvc_ whic
 ![Mock services found in the OrgWmAOPTest package](images/mockServices.png)
 
 Output from sub-service is a letter per service and an indicator that svcC has detected svcB has run:
+
 ![Output when executing rootSvc](images/mockServiceOutput.png)
 
 We can create a mock of svcB by posting the following to /rest/org/wmaop/define/scenario

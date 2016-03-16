@@ -1,11 +1,11 @@
-# Enabling testing from Ready!API et al
-The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from Ready!API.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, its possible to define a scenario which is similar to that which is offered in JBehave.
+# Enabling testing from your favourite test tool
+The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from favourite test tool such as Ready!API, etc.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, its possible to define a scenario which is similar to that which is offered in JBehave.
 
 To register a scenario, call your server with a POST to:  ``/rest/org/wmaop/define/scenario``   e.g:   ``http://localhost:5555/rest/org/wmaop/define/scenario``
 
 Use the definitions below to describe the scenario functionality and the individual calls to unregister a scenario or reset the mocking.
  
-Note that you must have performed the installation of the wm-aop framework within Integration Server in order to use this functionality, not just deployed the OrgWmAOP IS package.
+Note that you must have performed the installation of the _wm-aop_ framework within Integration Server in order to use this functionality, not just deployed the OrgWmAOP IS package.
 
 # Resetting and unregistering mocks and scenarios
 * To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to /rest/org/wmaop/reset

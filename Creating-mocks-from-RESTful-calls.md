@@ -100,6 +100,33 @@ Contents of the pipeline can be saved to file using the pipelineCapture element 
 ````
 Each time the capture is executed, a count is appended to the file name so that the example above would be _pipelinefile-1.xml_ then _pipelinefile-2.xml_, etc    The ensures that captures are not overwritten.   Note that when the scenario is unregistered, registered again or the AOP framework reset then the count will always commence from 1 and will overwrite the files.   Run your scenario, capture the output then move the files to another location to retain them.
 
+## Returning random content or sequential content
+Where the mock is required to simulate varied behaviour, the _then_ can have a _dispatch_ attribute added to vary the output:
+
+````
+        <then dispatch="random">
+            <return><![CDATA[<IDataXMLCoder version="1.0">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="result">alpha</value>
+                </record>
+                </IDataXMLCoder>]]>
+            </return>
+            <return><![CDATA[<IDataXMLCoder version="1.0">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="result">beta</value>
+                </record>
+                </IDataXMLCoder>]]>
+            </return>
+            <return><![CDATA[<IDataXMLCoder version="1.0">
+                <record javaclass="com.wm.data.ISMemDataImpl">
+                    <value name="result">gamma</value>
+                </record>
+            </IDataXMLCoder>]]>
+            </return>
+        </then>
+````
+By changing the _dispatch_ to _sequential_ the _then_ content is returned in orderm, looping around once all have been supplied.
+
 # An example conditional mock
 This example shows the ability to have multiple when conditions and a default behaviour if none of the conditions apply.
 An example, simple service which can be found in OrgWmAOPTest is  _rootSvc_ which sequentially calls svcA -> svcB -> svcC 

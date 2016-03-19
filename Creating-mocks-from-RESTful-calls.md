@@ -125,7 +125,7 @@ Where the mock is required to simulate varied behaviour, the _then_ can have a _
             </return>
         </then>
 ````
-By changing the _dispatch_ to _sequential_ the _then_ content is returned in orderm, looping around once all have been supplied.
+By changing the _dispatch_ to _sequential_ the _then_ content is returned in order, looping around once all have been supplied.
 
 # An example conditional mock
 This example shows the ability to have multiple when conditions and a default behaviour if none of the conditions apply.

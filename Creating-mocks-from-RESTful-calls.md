@@ -137,7 +137,7 @@ Output from sub-service is a letter per service and an indicator that svcC has d
 
 ![Output when executing rootSvc](images/mockServiceOutput.png)
 
-We can create a mock of svcB by posting the following to /rest/org/wmaop/define/scenario
+We can create a mock of svcB by POSTing the following to _/rest/org/wmaop/define/scenario_
 ````
 <scenario id="Test Aspect">
     <given>
@@ -175,10 +175,11 @@ We can create a mock of svcB by posting the following to /rest/org/wmaop/define/
     </when>
 </scenario>
 ````
-Without any value in the input variable the 'default' will fire and the output from the service will be:
+
+We can then _call org.wmaop.test.services:rootSvc_  and without any input values, the 'default' will fire and the output from the service will be:
 
 ![Default output when mock doesnt fire](images/mocklDefaultResult.png)
 
-When the input variable is set to 1 we get the first condition executing:
+When the _input_ variable is set to 1 we get the first condition executing:
 
 ![Result when mock executes](images/mockFireResult.png)

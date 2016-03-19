@@ -176,7 +176,7 @@ We can create a mock of svcB by POSTing the following to _/rest/org/wmaop/define
 </scenario>
 ````
 
-We can then _call org.wmaop.test.services:rootSvc_  and without any input values, the 'default' will fire and the output from the service will be:
+We can then call _org.wmaop.test.services:rootSvc_  and without any input values, the 'default' will fire and the output from the service will be:
 
 ![Default output when mock doesnt fire](images/mocklDefaultResult.png)
 

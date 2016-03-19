@@ -24,3 +24,5 @@ The dependencies are shown in the pom.xml file
 # Execution
 For building each of the projects, see their relevant wiki pages for specific details
 
+# Simplifying local build
+When building, use the _localServer_ profile and supply _is.server.lib.dir_ property as your IS server instance _lib/jars_ to have the built jars update post build.   Eg for _is.server.lib.dir_ as _D:\SoftwareAG\IntegrationServer\instances\default\lib\jars_ the dependant jars will be copied there and a quick restart of IS will reload.

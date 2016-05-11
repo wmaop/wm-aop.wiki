@@ -35,7 +35,7 @@ If you are licensed and already testing with WmTestSuite you can run both togeth
 ```
 After making the change restart the server.
 # Installation of the IS support package #
-To test and verify the correct installation, install the OrgWmAOP package within IS then invoke the verify service on the server with _http://localhost:5555/rest/org.wmaop.verify_   changing the host and port appropriately.   If installed correctly you should see:
+To test and verify the correct installation, install the [OrgWmAOP](https://github.com/wmaop/OrgWmAOP) package within IS then invoke the verify service on the server with _http://localhost:5555/rest/org.wmaop.verify_   changing the host and port appropriately.   If installed correctly you should see:
 ````
 status	Mocking framework operational
 ````

@@ -62,7 +62,7 @@ In addition conditions can be applied such that the service interception only ap
 ````
 
 # When conditions
-One or more when elements can appear in the scenario.   They are executed in order and each can have an optional condition attribute.   The condition must be a valid JEXL expression.   See Pipeline expressions using JEXL for more details.
+One or more when elements can appear in the scenario.   They are executed in order and each can have an optional condition attribute.   The condition must be a valid JEXL expression.   See [Pipeline expressions using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for more details on how to describe and use expressions.
 If no condition is required, Ie always do something such as returning a fixed value from a mock, then the condition attribute is not required.   Not specifying the condition is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.   The example further down shows this in detail.
 
 The id provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.

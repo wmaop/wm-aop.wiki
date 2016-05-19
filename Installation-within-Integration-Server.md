@@ -15,7 +15,7 @@ Edit the file _SoftwareAG/IntegrationServer/config/invokemanager.cnf_   (For 9.8
 <IDataXMLCoder version="1.0">
   <record javaclass="com.wm.data.ISMemDataImpl">
     <array name="processorArray" type="value" depth="1">
-      <value>org.wmaop.aop.chainprocessor.AOPChainProcessor</value>
+      <value>org.wmaop.chainprocessor.AOPChainProcessor</value>
     </array>
   </record>
 </IDataXMLCoder>
@@ -28,7 +28,7 @@ If you are licensed and already testing with WmTestSuite you can run both togeth
   <record javaclass="com.wm.data.ISMemDataImpl">
     <array name="processorArray" type="value" depth="1">
       <value>com.wm.ps.serviceMock.ServiceInterceptor</value>
-      <value>org.wmaop.aop.chainprocessor.AOPChainProcessor</value>
+      <value>org.wmaop.chainprocessor.AOPChainProcessor</value>
     </array>
   </record>
 </IDataXMLCoder>

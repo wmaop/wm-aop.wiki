@@ -9,7 +9,7 @@ Note that you must have performed the installation of the _wm-aop_ framework wit
 
 # Resetting and unregistering mocks and scenarios
 * To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to /rest/org/wmaop/reset
-* To unregister a single scenario, make a DELETE request with ``/rest/org/wmaop/define/scenario/``\<\<scenario id\>\>   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
+* To unregister a single scenario, make a DELETE request with ``/rest/org/wmaop/define/scenario/\<\<scenario id\>\>``   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
 * Disable mocking without unregistering with a GET call to  ``/rest/org/wmaop/enabled/false``
 * Reenable with ``/rest/org/wmaop/enabled/true``   and see the current state with ``/rest/org/wmaop/enabled``
 

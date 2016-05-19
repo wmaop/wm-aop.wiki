@@ -39,10 +39,10 @@ In detail, the options for the _given_ service are:
 ````
 <service intercepted="...intercept point...">serviceName</service>
 ````
-The intercepted attribute can be one of three values:
-* before - The interception occurs before the service.  The service named is not replaced and is called after any of the when/then values execute.  This allows for data to be inserted in the pipeline before a service is called (Eg to change the behaviour of the service) or some other action to occur, e.g. capture the pipeline
-* invoke - This will replace the named service with the functionality in the when/then.   The service is not called.
-* after - The functionality in the when/return is called after the service.  Any pipeline values the service has created are available.   This can be used to change the values returned by a service or capture its output.
+The _intercepted_ attribute can be one of three values:
+* *before* - The interception occurs before the service.  The service named is not replaced and is called after any of the when/then values execute.  This allows for data to be inserted in the pipeline before a service is called (Eg to change the behaviour of the service) or some other action to occur, e.g. capture the pipeline
+* *invoke* - This will replace the named service with the functionality in the when/then.   The service is not called.
+* *after* - The functionality in the when/return is called after the service.  Any pipeline values the service has created are available.   This can be used to change the values returned by a service or capture its output.
 
 The _serviceName_ should be the regular format, copy'n'pasted from Designer, e.g.  the service _wm.tn.delivery:getRegisteredService_ would be represented as a mock fired in place of the original with the declaration:
 

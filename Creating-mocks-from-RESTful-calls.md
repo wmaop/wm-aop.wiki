@@ -1,21 +1,22 @@
+The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from favourite test tool such as Ready!API, etc.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, it's possible to define a BDD style scenario which is similar to that offered in wm-jbehave and this gives an equivalent level of flexibility while using an XML syntax.
+
 # Enabling testing from your favourite test tool
-The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from favourite test tool such as Ready!API, etc.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, its possible to define a scenario which is similar to that which is offered in JBehave.
 
-To register a scenario, call your server with a POST to:  ``/rest/org/wmaop/define/scenario``   e.g:   ``http://localhost:5555/rest/org/wmaop/define/scenario``
-
-Use the definitions below to describe the scenario functionality and the individual calls to unregister a scenario or reset the mocking.
+Use the definitions below to describe the scenario functionality and the individual calls to register and unregister a scenario or reset the mocking.
  
 Note that you must have performed the installation of the _wm-aop_ framework within Integration Server in order to use this functionality, not just deployed the OrgWmAOP IS package.
+
+To register a scenario, call your server with a POST to:  ``/rest/org/wmaop/define/scenario``   e.g:   ``http://localhost:5555/rest/org/wmaop/define/scenario``  and the body containing the scenario.
 
 # Resetting and unregistering mocks and scenarios
 * To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to /rest/org/wmaop/reset
 * To unregister a single scenario, make a DELETE request with ``/rest/org/wmaop/define/scenario/\<\<scenario id\>\>``   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
-* Disable mocking without unregistering with a GET call to  ``/rest/org/wmaop/enabled/false``
-* Reenable with ``/rest/org/wmaop/enabled/true``   and see the current state with ``/rest/org/wmaop/enabled``
+* Disable mocking without unregistering by using a GET call to the path ``/rest/org/wmaop/enabled/false``
+* Re-enable with ``/rest/org/wmaop/enabled/true``   and see the current state with ``/rest/org/wmaop/enabled``
 
 When writing tests it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step.
 
-# Structure of the requests
+# Structure of the XML scenario
 ![XML structure for defining mocks](images/xsd.png)
 
 # Defining the inputs

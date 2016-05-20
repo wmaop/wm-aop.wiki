@@ -13,7 +13,10 @@ Note that you must have performed the installation of the _wm-aop_ framework wit
 * Disable mocking without unregistering with a GET call to  ``/rest/org/wmaop/enabled/false``
 * Reenable with ``/rest/org/wmaop/enabled/true``   and see the current state with ``/rest/org/wmaop/enabled``
 
-When writing tests in Ready!API it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step.
+When writing tests it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step.
+
+# Structure of the requests
+![XML structure for defining mocks](images/xsd.png)
 
 # Defining the inputs
 Mocks are created with a Behaviour Driven approach to their declaration.   Each scenario details the _given_ service which will be intercepted and _when_ the condition occurs _then_ the mock returns data to the pipeline.   Its also possible for default behaviour to happen when there is no condition or match occurs.

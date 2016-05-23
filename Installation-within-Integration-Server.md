@@ -43,4 +43,4 @@ To test and verify the correct installation, install the [OrgWmAOP](https://gith
 status	Mocking framework operational
 ````
 
-[![ScreenShot](images/wmaop-installation.PNG)](https://player.vimeo.com/video/167723773)
+[![ScreenShot](images/wmaop-installation.PNG)](https://player.vimeo.com/video/167723773?autoplay=1)

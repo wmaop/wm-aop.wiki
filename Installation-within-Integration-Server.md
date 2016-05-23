@@ -45,3 +45,8 @@ status	Mocking framework operational
 
 # Installation video #
 [![ScreenShot](images/wmaop-installation.PNG)](https://player.vimeo.com/video/167723773?autoplay=1)
+
+# What can go wrong? #
+
+* If you look in the invokemanager.cnf and the edited line has disappeared after starting IS this indicates that IS didn't find the class.  Check the server.log for [ISS.0015.0002E] or "invokemanager.cnf" to see if it states _class not found_. If so, check paths for jars in correct location (E.g are the jars within the instance's lib/jars, not the server's lib/jars) and look for typos in the class name within the line added to invokemanager.cnf
+*

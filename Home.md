@@ -11,6 +11,7 @@ WmAOP is an Aspect Oriented style framework for Software AG webMethods that allo
 * Return either random or sequenced content from a mock to very its output every time its called
 * Use the [wm-jbehave](https://github.com/wmaop/wm-jbehave/wiki) functionality for Behaviour Driven Unit Testing within Designer and execute tests with the in-built JUnit 
 
-## Installation
-* [Install the libraries into Integration Server](Installation%20within%20Integration%20Server)
-* Then once complete, [install the OrgWmAOP IS package to enable RESTful access](https://github.com/wmaop/OrgWmAOP/wiki/Installation-in-Integration-Server)
+## Getting started
+* [Add the framework and configuration to Integration Server](Installation%20within%20Integration%20Server)
+* Take a look at [creating mocks using RESTful services](Creating-mocks-from-RESTful-calls)
+* Explore how to write unit tests in a [Behavioural Driven style using wm-jbehave](https://github.com/wmaop/wm-jbehave/wiki)

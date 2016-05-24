@@ -20,6 +20,8 @@ Edit the file _SoftwareAG/IntegrationServer/config/invokemanager.cnf_   (For 9.8
   </record>
 </IDataXMLCoder>
 ```
+The key change here is the line ``<value>org.wmaop.chainprocessor.AOPChainProcessor</value>``.   This tells the Invoke Manager within Integration Server to call the wm-aop framework on every floww or java service call. 
+
 If you are licensed and already testing with WmTestSuite you can run both together by adding the new AOP framework and the ServiceInterceptor reference.
 
 ```

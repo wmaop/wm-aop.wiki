@@ -75,7 +75,7 @@ In the example above the intercept occurs when ``foo == 2`` and the subsequent _
 ## Conditional returns
 After the _given_, a series of _when_ entries can be declared.  They are executed in order and each can have an optional _condition_ attribute.
 
-If no condition is required, Ie always do something such as returning a fixed value from a mock, then the _condition_ attribute is not required.   Not specifying the _condition_ is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.   The example further down shows this in detail.
+If no condition is required, Ie always do something such as returning a fixed value from a mock, then the _condition_ attribute is not required.   Not specifying the _condition_ is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.
 
 ````
     <given> ....etc... </given>

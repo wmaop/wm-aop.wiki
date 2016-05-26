@@ -62,7 +62,7 @@ One or more when elements can appear in the scenario to determine if the service
 A _when_ consists of two attributes describing an _id_ and a _condition_.  The _id_ provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.  The _condition_ must be a valid JEXL expression.   See [Pipeline expressions using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for more details on how to describe and use expressions to check the pipeline and documents for values.
 
 ## Conditional service interception
-In addition conditions can be applied such that the service interception only applies when the condition evaluates as true.  This can be used to only apply the mock when the condition applies otherwise use the real service.
+For a _given_, a _when_ can be added along with the _service_ to apply a condition to the interception. The service interception only applies when the condition evaluates as true.  If the condition is false, the service isn't intercepted and the actual service (Or another interceptor if one has been added for this service) is executed instead.  
 
 ````
     <given>
@@ -70,13 +70,42 @@ In addition conditions can be applied such that the service interception only ap
         <when id="triggerWhenTwoFoos" condition="foo == 2"/>
     </given>
 ````
+In the example above the intercept occurs when ``foo == 2`` and the subsequent _when/then_ statements are executed.  If _foo_ doesn't exist or is another value nothing further is executed.
 
+## Conditional returns
+After the _given_, a series of _when_ entries can be declared.  They are executed in order and each can have an optional _condition_ attribute.
 
+If no condition is required, Ie always do something such as returning a fixed value from a mock, then the _condition_ attribute is not required.   Not specifying the _condition_ is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.   The example further down shows this in detail.
 
-After the _given_, a series of _when_ entries can be declared.  They are executed in order and each can have an optional _condition_ attribute.   If no condition is required, Ie always do something such as returning a fixed value from a mock, then the _condition_ attribute is not required.   Not specifying the _condition_ is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.   The example further down shows this in detail.
+````
+    <given> ....etc... </given>
+    <when id="input 1" condition="input == 1">
+        <then>
+            <return><![CDATA[...etc...]]></return>
+        </then>
+    </when>
+    <when id="input 2" condition="input == 2">
+        <then>
+            <return><![CDATA[...etc...]]></return>
+        </then>
+    </when>
+    <when id="default">
+        <then>
+            <return><![CDATA[...etc...]]></return>
+        </then>
+    </when>
+````
+This example shows that when the interception occurs there are three _when_ statements with the first two based on conditions and the third acting as a default.
+
+If no default is specified, nothing happens - Ie, the intercept occurs but no action is taken so nothing is output or set to the pipeline.  This is particularly important when using _intercepted="invoke"_ in the service because it can result in the real service not being executed (Ie, it's been intercepted) but there's no action taking its place.   Be wary of this when wanting conditional interception.  The rules are:
+
+* I want to replace a service with a mock - Within the service use _intercepted="invoke"_ and choose your outcome with a _then/when_
+* I want my mock to return something or use the real service depending on a condition - Add a _when_ to the given with a _condition_, use _intercepted="invoke"_ with the service and choose your outcome with a _then/when_
+* I want my mock to always return a value with conditions - Use multiple _when_ after the _given_, each with a _condition_ apart from the last one which has an _id_ only.  The last entry without a _condition_ is the default behaviour.
+
 
 # Then making something happen
-The then  section of the scenario specifies what should happen.   Only one element can exist per then but multiple then elements can exist within a when to allow different things to happen, e.g. capture the pipeline and return some new content.
+The _then_ section of the scenario specifies what should happen.   Only one element can exist per then but multiple then elements can exist within a when to allow different things to happen, e.g. capture the pipeline and return some new content.
 
 ## Inserting data in the pipeline
 Using the return element, IData can be inserted into the pipeline (if before/after specified as the intercepted element) or be used to replace the content of the service (If intercepted as 'invoke').   Note that IData must be encapsulated with a CDATA declaration.   Any existing values with the same name in the pipeline will be overwritten.

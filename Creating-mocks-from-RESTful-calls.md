@@ -59,7 +59,7 @@ The _serviceName_ should be the regular format, copy'n'pasted from Designer, e.g
 # When conditions
 One or more when elements can appear in the scenario to determine if the service is intercepted and what the resulting response should be.
 
-A _when_ consists of two attributes describing an _id_ and a _condition_.  The _id_ provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.  The _condition_ must be a valid JEXL expression.   See [Pipeline expressions using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for more details on how to describe and use expressions to check the pipeline and documents for values.
+A _when_ consists of two attributes describing an _id_ and optionally a _condition_.  The _id_ provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.  The _condition_ must be a valid JEXL expression.   See [Pipeline expressions using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for more details on how to describe and use expressions to check the pipeline and documents for values.
 
 ## Conditional service interception
 For a _given_, a _when_ can be added along with the _service_ to apply a condition to the interception. The service interception only applies when the condition evaluates as true.  If the condition is false, the service isn't intercepted and the actual service (Or another interceptor if one has been added for this service) is executed instead.  
@@ -75,7 +75,9 @@ In the example above the intercept occurs when ``foo == 2`` and the subsequent _
 ## Conditional returns
 After the _given_, a series of _when_ entries can be declared.  They are executed in order and each can have an optional _condition_ attribute.
 
-If no condition is required, Ie always do something such as returning a fixed value from a mock, then the _condition_ attribute is not required.   Not specifying the _condition_ is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.
+If no condition is required, i.e. always do something such as returning a fixed value from a mock, then the _condition_ attribute is not required.
+
+Not specifying the _condition_ is also useful as an 'else' clause where a number of _when_ elements describe various test conditions and if all do not succeed then some default behaviour is required.
 
 ````
     <given> ....etc... </given>
@@ -106,6 +108,7 @@ The guidelines are:
 * I want to replace a service with a mock - Within the service use _intercepted="invoke"_ and choose your outcome with a _then/when_
 * I want my mock to return something or use the real service depending on a condition - Add a _when_ to the given with a _condition_, use _intercepted="invoke"_ with the service and choose your outcome with a _then/when_
 * I want my mock to always return a value with conditions - Use multiple _when_ after the _given_, each with a _condition_ apart from the last one which has an _id_ only.  The last entry without a _condition_ is the default behaviour.  Combine  from the above two points if you want conditionally execute the set of _when_ statements or have them always executed.
+* I only have one action to perform always - Specify a single _when_ with no _condition_ and whatever's required with the _then_ (See below)
 
 
 # Then making something happen

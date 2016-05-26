@@ -56,6 +56,12 @@ The _serviceName_ should be the regular format, copy'n'pasted from Designer, e.g
     </given>
 ````
 
+# When conditions
+One or more when elements can appear in the scenario to determine if the service is intercepted and what the resulting response should be.
+
+A _when_ consists of two attributes describing an _id_ and a _condition_.  The _id_ provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.  The _condition_ must be a valid JEXL expression.   See [Pipeline expressions using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for more details on how to describe and use expressions to check the pipeline and documents for values.
+
+## Conditional service interception
 In addition conditions can be applied such that the service interception only applies when the condition evaluates as true.  This can be used to only apply the mock when the condition applies otherwise use the real service.
 
 ````
@@ -65,11 +71,9 @@ In addition conditions can be applied such that the service interception only ap
     </given>
 ````
 
-# When conditions
-One or more when elements can appear in the scenario.   They are executed in order and each can have an optional condition attribute.   The condition must be a valid JEXL expression.   See [Pipeline expressions using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for more details on how to describe and use expressions.
-If no condition is required, Ie always do something such as returning a fixed value from a mock, then the condition attribute is not required.   Not specifying the condition is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.   The example further down shows this in detail.
 
-The id provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.
+
+After the _given_, a series of _when_ entries can be declared.  They are executed in order and each can have an optional _condition_ attribute.   If no condition is required, Ie always do something such as returning a fixed value from a mock, then the _condition_ attribute is not required.   Not specifying the _condition_ is also useful as an 'else' clause where a number of when elements describe various tests and if all do not succeed then some default behaviour is required.   The example further down shows this in detail.
 
 # Then making something happen
 The then  section of the scenario specifies what should happen.   Only one element can exist per then but multiple then elements can exist within a when to allow different things to happen, e.g. capture the pipeline and return some new content.

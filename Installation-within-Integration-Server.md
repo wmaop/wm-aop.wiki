@@ -52,6 +52,7 @@ Installation process.  Please ensure you use the latest versions when performing
 # What can go wrong? #
 
 * If you look in the invokemanager.cnf and the edited line has disappeared after starting IS this indicates that IS didn't find the class.  Check the server.log for [ISS.0015.0002E] or "invokemanager.cnf" to see if it states _class not found_. If so, check paths for jars in correct location (E.g are the jars within the instance's lib/jars, not the server's lib/jars) and look for typos in the class name within the line added to invokemanager.cnf
+* Issues with unfound classes or strange interaction problems can result for mismatch of versions.  Ensure you're using the latest of each jar and package if you're having problems.
 
 # Getting Help #
 

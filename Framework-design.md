@@ -21,11 +21,11 @@ Let say the we want to alter the way that Service B operates and perform some ac
 
 ![Service with an intercept before](images/svc-before.png)
 
-By using the AOP frameworks before  Intercept Point a service or call to some other functionality can happen before a service is invoked so thereby interacting with the pipeline to change the behaviour of Service B.   Examples of such behaviour might be to set or change a particular pipeline variable that change the way in which Service B operates or to capture the pipeline before the service executes and changes it.
+By using the AOP frameworks _before_ Intercept Point a service or call to some other functionality can happen before a service is invoked so thereby interacting with the pipeline to change the behaviour of Service B.   Examples of such behaviour might be to set or change a particular pipeline variable that change the way in which Service B operates or to capture the pipeline before the service executes and changes it.
 
 ### Intercept Point - After
 
-Another alternative is to call a service after a service has been called:
+Another alternative is to call a service _after_ a service has been called:
 
 ![Service with an intercept after](images/svc-after.png)
 
@@ -33,7 +33,7 @@ In this case, like before, the flow of the service calls is interrupted by a cal
 
 ### Intercept Point - Invoke
 
-The third way of interacting is to simply replace Service B with Service D:
+The third way of interacting is to simply replace Service B with Service D so that the _invoke_ of the service is replaced with something else:
 
 ![Service with an invoke intercept to replace the service](images/svc-invoke.png)
 

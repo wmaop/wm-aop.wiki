@@ -29,7 +29,7 @@ Another alternative is to call a service after a service has been called:
 
 ![Service with an intercept after](images/svc-after.png)
 
-n this case, like before, the flow of the service calls is interrupted by a call to Service D, this time after service B has been called.   Once complete it continues on to Service C maintaining the original flow.   An example for doing this might be pipeline capture or to overwrite or alter the values returned by Service B
+In this case, like before, the flow of the service calls is interrupted by a call to Service D, this time after service B has been called.   Once complete it continues on to Service C maintaining the original flow.   An example for doing this might be pipeline capture or to overwrite or alter the values returned by Service B
 
 ### Intercept Point - Invoke
 

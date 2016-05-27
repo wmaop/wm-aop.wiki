@@ -9,19 +9,19 @@ The AOP framework has a number of key terms which are used to describe behaviour
 
 ## Intercept Points within a service flow
 
-Here we have a sample of a three service call:
+Here we have a sample of flow of three services:
 
 ![Service Call Sequence](images/svc-call.png)
 
-A calls B calls C in a simple service invocation chain.   These three service calls might be all within a flow service or could be one flow service, calling another then calling another.
+Service A is followed by a call to service B then a call to service C in a simple service call process.  These three service calls might be all within a flow service (Say a new flow service into which A, B and C have been added sequentially) or could be one flow service, calling another then calling another (Ie a call stack).
 
 ### Intercept Point - Before
 
-Let say the we want to alter the way that Service B operates and perform some action or call to a service before service B is called:
+As a first example, we want to alter the way that Service B operates and perform some action or call to a service before service B is called:
 
 ![Service with an intercept before](images/svc-before.png)
 
-By using the AOP frameworks _before_ Intercept Point a service or call to some other functionality can happen before a service is invoked so thereby interacting with the pipeline to change the behaviour of Service B.   Examples of such behaviour might be to set or change a particular pipeline variable that change the way in which Service B operates or to capture the pipeline before the service executes and changes it.
+By using the AOP framework  _*before*_ Intercept Point a service or call to some other functionality can happen before a service is invoked so thereby interacting with the pipeline to change the behaviour of Service B.   Examples of such behaviour might be to set or change a particular pipeline variable that change the way in which Service B operates or to capture the pipeline before the service executes and changes it.
 
 ### Intercept Point - After
 

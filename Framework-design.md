@@ -11,4 +11,4 @@ The AOP framework has a number of key terms which are used to describe behaviour
 
 Here we have a sample of a three service call:
 
-![Service Call Sequence](images/svc-calls.png)
+![Service Call Sequence](images/svc-call.png)

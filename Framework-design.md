@@ -21,23 +21,23 @@ As a first example, we want to alter the way that Service B operates and perform
 
 ![Service with an intercept before](images/svc-before.png)
 
-By using the AOP framework  _*before*_ Intercept Point a service or call to some other functionality can happen before a service is invoked so thereby interacting with the pipeline to change the behaviour of Service B.   Examples of such behaviour might be to set or change a particular pipeline variable that change the way in which Service B operates or to capture the pipeline before the service executes and changes it.
+By using the AOP framework  *before* Intercept Point a service or call to some other functionality can happen before a service is invoked so thereby interacting with the pipeline to change the behaviour of Service B.   Examples of such behaviour might be to set or change a particular pipeline variable that change the way in which Service B operates or to capture the pipeline before the service executes and changes it.
 
 ### Intercept Point - After
 
-Another alternative is to call a service _after_ a service has been called:
+Another alternative is to call a service *after* a service has been called:
 
 ![Service with an intercept after](images/svc-after.png)
 
-In this case, like before, the flow of the service calls is interrupted by a call to Service D, this time after service B has been called.   Once complete it continues on to Service C maintaining the original flow.   An example for doing this might be pipeline capture or to overwrite or alter the values returned by Service B
+In this case, like before, the flow of the service calls is interrupted by a call to Service D, this time after service B has been called.   Once complete it continues on to Service C maintaining the original flow.   An example for doing this might be pipeline capture or to overwrite or alter the values returned by Service B.  This is achieved using the *after* Intercept Point.
 
 ### Intercept Point - Invoke
 
-The third way of interacting is to simply replace Service B with Service D so that the _invoke_ of the service is replaced with something else:
+The third way of interacting is to simply replace Service B with Service D so that the *invoke* of the service is replaced with something else:
 
 ![Service with an invoke intercept to replace the service](images/svc-invoke.png)
 
-This is more usual to replace the behaviour of Service B by an alternative service, in this case service D might be a mock which returns some fixed value.
+This is more usual to replace the behaviour of Service B by an alternative service, in this case service D might be a mock which returns some fixed value.  This is achieved using the *invoke* Intercept Point.
 
 ## Interceptors to supply behaviour
 

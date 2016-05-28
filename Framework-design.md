@@ -39,6 +39,11 @@ The third way of interacting is to simply replace Service B with Service D so th
 
 This is more usual to replace the behaviour of Service B by an alternative service, in this case service D might be a mock which returns some fixed value.  This is achieved using the **_invoke_** Intercept Point.
 
+An important note about intercepting is what happens when multiple interceptors are registered for the same Intercept Point and Flow Position:
+
+* For **_before_** and **_after_** Intercept Points, _all_ interceptors at that Flow Position will execute.  This allows multiple behaviour such as changing the pipeline and capturing at the same point.
+* For **_invoke_** only the first Interceptor to match will execute.   This ensures single behaviour to replicate the service that's being replaced.
+
 ## Interceptors to supply behaviour
 
 Interceptors are responsible for actually doing something when the Point Cut has been applied and its applicable.   Interceptors in the framework allow you to perform many different behaviours:

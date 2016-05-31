@@ -58,4 +58,20 @@ Interceptors are responsible for actually doing something when the Point Cut has
 
 ![Adding ints service](images/addints.png)
 
-The service show, _pub.math:addInts_, gives an example of thinking about how to mock a service.
+The service show, _pub.math:addInts_, gives an example of thinking about how to mock a service, thinking about the *before*, *invoke* and *after*
+
+### before
+
+If we wanted to add something _before_ this service, say as an assertion to check a value, we could examine just the following variables:
+* total
+* aValue
+
+If we tried to test _num1_ or _num2_ these would not be defined.  So when adding something _before_ always think: *what does the pipeline contain at that point?*
+
+## invoke
+
+At time of invoke, the choice of what to use is now:
+* total
+* aValue
+* num1
+* num2

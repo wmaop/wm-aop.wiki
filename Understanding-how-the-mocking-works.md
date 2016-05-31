@@ -60,18 +60,16 @@ Interceptors are responsible for actually doing something when the Point Cut has
 
 The service show, _pub.math:addInts_, gives an example of thinking about how to mock a service, thinking about the *before*, *invoke* and *after*
 
-### before
+### before and invoke 
 
-If we wanted to add something _before_ this service, say as an assertion to check a value, we could examine just the following variables:
-* total
-* aValue
-
-If we tried to test _num1_ or _num2_ these would not be defined.  So when adding something _before_ always think: *what does the pipeline contain at that point?*
-
-## invoke
-
-At time of invoke, the choice of what to use is now:
+If we wanted to add something _before_ this service, say as an assertion to check a value, we could use the following variables in a condition or function:
 * total
 * aValue
 * num1
 * num2
+
+The same set of pipeline values applies when using _invoke_ to replace the service.  At both the _before_ and _invoke_ intercept points, the pipeline has been set up so that its ready for the service to be invoked and any association between pipeline and input has been performed.
+
+### after
+
+At the 

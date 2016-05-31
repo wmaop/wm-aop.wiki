@@ -7,6 +7,8 @@ The AOP framework has a number of key terms which are used to describe behaviour
 * **Interceptor** - The actual code to execute.  This can be a mock service, logger, pipeline capture, timing tool, etc.
 * **Advice** - The combination of a Point Cut and an Interceptor
 
+![](images/classstructure.png)
+
 ## Intercept Points within a service flow
 
 Here we have a sample of flow of three services:

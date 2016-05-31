@@ -1,50 +1,6 @@
-The AOP Framework  uses principles from Aspect Oriented Programming (https://en.wikipedia.org/wiki/Aspect-oriented_programming) to intercept and alter service behaviour on a running platform and without change to any deployed code.
+The section [Understanding how the mocking works](Understanding-how-the-mocking-works) gives details on the basic principles, with further detail below.
 
-The AOP framework has a number of key terms which are used to describe behaviour:
-* **Point Cut** - The point at which the supplied code cuts into the existing flow and inserts its behaviour.   Within a point cut is an Intercept Point and Flow Position
-* **Flow Position** - The point in the flow based on the service name, its package and the value of the pipeline
-* **Intercept Point** - The point to invoke the Interceptor, whether its _before_ or _after_ a service or to _invoke_ the Interceptor in place of the service.
-* **Interceptor** - The actual code to execute.  This can be a mock service, logger, pipeline capture, timing tool, etc.
-* **Advice** - The combination of a Point Cut and an Interceptor
-
-## Intercept Points within a service flow
-
-Here we have a sample of flow of three services:
-
-![Service Call Sequence](images/svc-call.png)
-
-Service A is followed by a call to service B then a call to service C in a simple service call process.  These three service calls might be all within a flow service (Say a new flow service into which A, B and C have been added sequentially) or could be one flow service, calling another then calling another (Ie a call stack).
-
-### Intercept Point - Before
-
-As a first example, we want to alter the way that Service B operates and perform some action or call to a service _before_ service B is called:
-
-![Service with an intercept before](images/svc-before.png)
-
-By using the AOP framework  **_before_** Intercept Point a service or call to some other functionality can happen before a service is invoked so thereby interacting with the pipeline to change the behaviour of Service B.   Examples of such behaviour might be to set or change a particular pipeline variable that change the way in which Service B operates or to capture the pipeline before the service executes and changes it.
-
-### Intercept Point - After
-
-Another alternative is to call a service **_after_** a service has been called:
-
-![Service with an intercept after](images/svc-after.png)
-
-In this case, like before, the flow of the service calls is interrupted by a call to Service D, this time after service B has been called.   Once complete it continues on to Service C maintaining the original flow.   An example for doing this might be pipeline capture or to overwrite or alter the values returned by Service B.  This is achieved using the **_after_** Intercept Point.
-
-### Intercept Point - Invoke
-
-The third way of interacting is to simply replace Service B with Service D so that the **_invoke_** of the service is replaced with something else:
-
-![Service with an invoke intercept to replace the service](images/svc-invoke.png)
-
-This is more usual to replace the behaviour of Service B by an alternative service, in this case service D might be a mock which returns some fixed value.  This is achieved using the **_invoke_** Intercept Point.
-
-An important note about intercepting is what happens when multiple interceptors are registered for the same Intercept Point and Flow Position:
-
-* For **_before_** and **_after_** Intercept Points, _all_ interceptors at that Flow Position will execute.  This allows multiple behaviour such as changing the pipeline and capturing at the same point.
-* For **_invoke_** only the first Interceptor to match will execute.   This ensures single behaviour to replicate the service that's being replaced.
-
-## Interceptors to supply behaviour
+## Interceptor types
 
 Interceptors are responsible for actually doing something when the Point Cut has been applied and its applicable.   Interceptors in the framework allow you to perform many different behaviours:
 * *CannedResponseInterceptor* - This returns the same IData every time its invoked.  Its useful to have where you want a mock with fixed behaviour or to insert data before a service is called

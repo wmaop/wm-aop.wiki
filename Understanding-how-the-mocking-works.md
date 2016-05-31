@@ -72,6 +72,6 @@ The same set of pipeline values applies when using _invoke_ to replace the servi
 
 ### after
 
-The _after_ intercept point has all of the pipeline values as the _before_ and _invoke_ and includes the output from the service (Either that explicitly stated in the service's outputs or inserted into the pipeline by the service).   What it *does not include* are the output assignments for the service.  So, in the example above, if we take _total_ of 5 and an _aValue_ of 4 at the _after_ point the output _value_ is now 9 (The output from the service) however *_total_ is still 5*.  
+The _after_ intercept point has all of the pipeline values as the _before_ and _invoke_ and includes the output from the service (Either that explicitly stated in the service's outputs or inserted into the pipeline by the service).   What it **does not include** are the output assignments for the service.  So, in the example above, if we take _total_ of 5 and an _aValue_ of 4 at the _after_ point the output _value_ is now 9 (The output from the service) however **_total_ is still 5**.  
 
 This is important to note and its misunderstanding could lead to failed assertions, etc if the condition is matching whats expected to be in the pipeline and not what the service is returning.

@@ -54,7 +54,7 @@ Interceptors are responsible for actually doing something when the Point Cut has
 * Perform checks within the flow by adding _Assertions_ that can prove a service has been called
 * Use all of the above within an XML structure to define Behavioural Driven style of test that provides a way to describe multiple conditions and outcomes.
 
-## Anatomy of a service
+## Anatomy of points around a service
 
 ![Adding ints service](images/addints.png)
 
@@ -75,3 +75,15 @@ The same set of pipeline values applies when using _invoke_ to replace the servi
 The _after_ intercept point has all of the pipeline values as the _before_ and _invoke_ and includes the output from the service (Either that explicitly stated in the service's outputs or inserted into the pipeline by the service).   What it **does not include** are the output assignments for the service.  So, in the example above, if we take _total_ of 5 and an _aValue_ of 4 at the _after_ point the output _value_ is now 9 (The output from the service) however **_total_ is still 5**.  
 
 This is important to note and its misunderstanding could lead to failed assertions, etc if the condition is matching whats expected to be in the pipeline and not what the service is returning.
+
+## Anatomy of points around a Transformer
+
+![Adding ints transformer](images/addintstransform.png)
+
+This example is showing a service used as a transformer and the affect of intercepting around or instead of it.  As you know, transformers are lightweight in terms of the pipeline content that they have access to.  In this case, only the inputs and outputs are available such:
+
+* **before** and **invoke** would only see the _num1_ and _num2_ values that had been associated.  The _total_ and _aValue_ would be null
+* **after** has access to the inputs (_num1_ and _num2_ in this case) and the output _value_.  The assignment to _total_ would not have occurred at that point so would still be null
+
+In effect **intercepting around a transformer has access only to what that transformer exposes as inputs and outputs**.
+

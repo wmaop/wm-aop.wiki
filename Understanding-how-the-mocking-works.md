@@ -78,7 +78,7 @@ This is important to note and its misunderstanding could lead to failed assertio
 
 ## Anatomy of points around a Transformer
 
-![Adding ints transformer](images/addintstransform.png)
+![Adding ints transformer](images/addintstransformer.png)
 
 This example is showing a service used as a transformer and the affect of intercepting around or instead of it.  As you know, transformers are lightweight in terms of the pipeline content that they have access to.  In this case, only the inputs and outputs are available such:
 

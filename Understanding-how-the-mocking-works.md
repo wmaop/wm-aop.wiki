@@ -48,3 +48,14 @@ An important note about intercepting is what happens when multiple interceptors 
 
 Interceptors are responsible for actually doing something when the Point Cut has been applied and its applicable.   Interceptors in the framework allow you to perform many different behaviours:
 
+* Mock a service to consistently return a value into the pipeline.  This 'canned response' gives the easiest way to return data
+* Raise an exception instead of a service to interrupt flow and simulate an error
+* Capture the pipeline to a file at any point making it possible to save data and use it as the basis of tests
+* Perform checks within the flow by adding _Assertions_ that can prove a service has been called
+* Use all of the above within an XML structure to define Behavioural Driven style of test that provides a way to describe multiple conditions and outcomes.
+
+## Anatomy of a service
+
+![Adding ints service](images/addints.png)
+
+The service show, _pub.math:addInts_, gives an example of thinking about how to mock a service.

@@ -1,7 +1,34 @@
+## wm-aop
+### 1.0.2 - 06/06/2016
+* Rafactoring to align assertions with general interceptor handling
+* Improved RESTful handling for defining aspect, etc
+
+## wm-aop-util
+### 1.0.1 - 06/06/2016
+* General refactoring
+
+## wm-aop-jbehave
+### 1.0.1 - 06/06/2016
+* General refactoring
+
 ## OrgWmAOP
+### v1.0.4 - 06/06/2016
+* Updated handling of RESTful interactions.
+* General code refactoring
+
 ### v1.0.3
 * Recompiled classes with JSE7 to ensure compatibility with wM 9.0-9.6
 
 ### v1.0.2
 * Correct class name references
 * Known issue: Classes internally compiled for Java 8 limiting use on wM <9.7.   Future releases with ensure Java 7 compliance for all wM 9.x releases
+
+## OrgWmAOPSample
+### 1.0.0 - 06/06/2016
+* Initial release of some simple samples
+* SoapUI tests to exercise BDD scenarios and direct Mock interaction.
+* Known Issue - Lacking JBehave samples however in the interim, extensive JBehave tests exist in OrgWmAOPTest
+
+## OrgWmAOPTest
+### 1.0.0 - 06/06/2016
+* Initial release of included JBehave test to extensively exercise wm-jbehave funtionality

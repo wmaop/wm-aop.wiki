@@ -15,3 +15,14 @@ WmAOP is an Aspect Oriented style framework for Software AG webMethods that allo
 * [Add the framework and configuration to Integration Server](Installation%20within%20Integration%20Server)
 * Take a look at [creating mocks using RESTful services](Creating-mocks-from-RESTful-calls)
 * Explore how to write unit tests in a [Behavioural Driven style using wm-jbehave](https://github.com/wmaop/wm-jbehave/wiki)
+
+## Latest versions
+* wm-aop [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)
+* wm-aop-util [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop-util/_latestVersion)
+* [commons-jexl-2.1.1.jar](http://central.maven.org/maven2/org/apache/commons/commons-jexl/2.1.1/commons-jexl-2.1.1.jar)
+
+* wm-jbehave [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-jbehave/images/download.svg) ](https://bintray.com/wmaop/maven/wm-jbehave/_latestVersion)
+
+* OrgWmAOP [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOP/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOP/_latestVersion)
+* OrgWmAOPSample [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOPSample/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOPSample/_latestVersion)
+* OrgWmAOPTest [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOPTest/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOPTest/_latestVersion)

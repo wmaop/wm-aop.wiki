@@ -7,7 +7,7 @@
 ### 1.0.1 - 06/06/2016
 * General refactoring
 
-## wm-aop-jbehave
+## wm-jbehave
 ### 1.0.1 - 06/06/2016
 * General refactoring
 

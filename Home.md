@@ -28,3 +28,7 @@ WmAOP is an Aspect Oriented style framework for Software AG webMethods that allo
 * OrgWmAOP [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOP/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOP/_latestVersion)
 * OrgWmAOPSample [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOPSample/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOPSample/_latestVersion)
 * OrgWmAOPTest [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOPTest/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOPTest/_latestVersion)
+
+## Knowing More
+
+If you have further questions, feel free to send them to info@wmaop.org

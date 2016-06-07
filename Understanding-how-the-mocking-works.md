@@ -56,6 +56,13 @@ Interceptors are responsible for actually doing something when the Point Cut has
 * Perform checks within the flow by adding _Assertions_ that can prove a service has been called
 * Use all of the above within an XML structure to define Behavioural Driven style of test that provides a way to describe multiple conditions and outcomes.
 
+## General principles
+Follow these simple rules to ensure you apply the interceptors at the correct location:
+
+* If you want to use an assertion to verify behaviour of a service, use an Intercept Point of _before_ or _after_ and do not use _invoke_.
+* To mock a service and replace its functionality with something else, use an Intercept Point of _invoke_.
+* To insert into the pipeline or modify the pipeline contents without affecting any services, use a mock with an Intercept Point of _before_ or _after_.
+
 ## Anatomy of points around a service
 
 ![Adding ints service](images/addints.png)

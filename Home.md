@@ -12,9 +12,11 @@ WmAOP is an Aspect Oriented style framework for Software AG webMethods that allo
 * Use the [wm-jbehave](https://github.com/wmaop/wm-jbehave/wiki) functionality for Behaviour Driven Unit Testing within Designer and execute tests with the in-built JUnit 
 
 ## Getting started
+* [Familiarize yourself with how the mocking works](Understanding-how-the-mocking-works)
 * [Add the framework and configuration to Integration Server](Installation%20within%20Integration%20Server)
 * Take a look at [creating mocks using RESTful services](Creating-mocks-from-RESTful-calls)
 * Explore how to write unit tests in a [Behavioural Driven style using wm-jbehave](https://github.com/wmaop/wm-jbehave/wiki)
+* Use the [OrgWmAOPSample](https://github.com/wmaop/OrgWmAOPSample/wiki) and [OrgWmAOPTest](https://github.com/wmaop/OrgWmAOPTest/wiki) packages for examples of testing with the framework
 
 ## Latest versions
 * wm-aop [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)

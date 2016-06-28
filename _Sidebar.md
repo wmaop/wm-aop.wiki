@@ -2,6 +2,7 @@
 * [Understanding how the mocking works](Understanding-how-the-mocking-works)
 * [Installation within Integration Server](Installation-within-Integration-Server)
 * [Creating mocks from RESTful calls](Creating-mocks-from-RESTful-calls)
+* [Creating Behavioural Driven Scenario mocks from RESTful calls](Creating-Behavioural-Driven-Scenario-mocks-from-RESTful-calls)
 * [Framework design](Framework-design)
 * [Building from Source](Building-from-source)
 * [Release Notes](Release-Notes)

@@ -96,3 +96,19 @@ This example is showing a service used as a transformer and the affect of interc
 
 In effect **intercepting around a transformer has access only to what that transformer exposes as inputs and outputs**.
 
+## Scope
+Setting up a mock on an IS server with just one user works fine, but what happens when there are multiple users or multiple processes that may be trying to interact with the service that's being mocked?  Scoping the applicability of the mock can prevent unexpected or unwanted behaviour occurring while potentially simplifying or eliminating the need for a pipeline expression.  The framework offers the choice between scopes of Global, User and Session with defaults in most situations.
+
+### Global Scope
+Global is where the mock would apply irrespective of who or what is interacting with it.  Limiting interaction with the mock comes from using pipeline expressions to test the Flow Position for applicability (Ie, does the pipeline have the right values for this mock to apply or should the real service be used).
+
+### Session Scope
+Just like regular browsing, when interacting with IS its possible to create and maintain a session such that only interactions only apply to that session.   An example would be a test tool that creates a mock and receives a session cookie that it presents when setting up other mocks, executing the service under test and verifying the results.   Only the user of that session cookie would see and interact with the mocks, all other users would interact with the real services.
+
+### User Scope
+When the use of sessions is not applicable, such as long running interactions, multiple callers to the mocks or the tooling not supporting sessions, then its possible to define the interaction based on the authenticated user that defines the mock.  For example, if a mock was created using _Developer_ as the authenticated user then anyone else authenticating with Developer would use that mock.  A user authenticated with _Administrator_ or another account would not see the mock.
+
+## Flow Position Matching
+The framework makes a decision on whether to use a mock by matching the Flow Position with that defined for the Interceptor.   The default flow position matching uses the fully qualified service name as one of the tests within the PointCut (The other being a match for the pipeline content).   Matching on the service name works in a lot of cases but what happens with the condition when mocking _serviceGamma_ you want interactions from _serviceAlpha_ to use the mock but calls from _serviceBeta_ to use the real service.
+
+The Calling Service Position matching allows the name of the calling package, namespace or fully qualified service name to act as the condition by which the mock is matched for use.

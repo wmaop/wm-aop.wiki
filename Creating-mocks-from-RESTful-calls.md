@@ -1,12 +1,12 @@
 The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from favourite test tool such as Ready!API, etc.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, it's possible to define a BDD style scenario which is similar to that offered in wm-jbehave and this gives an equivalent level of flexibility while using an XML syntax.
 
-# Enabling testing from your favourite test tool
+## Enabling testing from your favourite test tool
 
 Use the definitions below to describe the scenario functionality and the individual calls to register and unregister a scenario or reset the mocking.
  
 Note that you must have performed the installation of the _wm-aop_ framework within Integration Server in order to use this functionality, not just deployed the OrgWmAOP IS package.
 
-# Resetting and unregistering mocks
+## Resetting and unregistering mocks
 * To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to ``/rest/org/wmaop/reset?scope=ALL``   Note the use of the _ALL_ scope which removes Global, Session and User scoped mocks, etc.  This should be used with caution on a shared server as it potentially disrupts other users that may be relying on their own mocks.
 * Selective resetting, based on scope is by specifying the scope as a query parameter, E.g. ``/rest/org/wmaop/reset?scope=SESSION`` or when a user scope is specified for the current authenticated user ``/rest/org/wmaop/reset?scope=USER``
 * Disable mocking without unregistering by using a GET call to the path ``/rest/org/wmaop/enabled/false``  Note this is a disabling of all mocks irrespective of scope.
@@ -14,7 +14,7 @@ Note that you must have performed the installation of the _wm-aop_ framework wit
 
 When writing tests it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step, using the scopes applicable.
 
-# Defining and querying with RESTful interaction
+## Defining and querying with RESTful interaction
 The framework allows the definition of mocks, assertions, etc using RESTful interactions and supplying parameters as part of the query and responses as the body.   
 
 When supplying query parameters _ensure that correctly URL escaping is applied, e.g. spaces are encoded as %20 etc._
@@ -30,7 +30,7 @@ The parameters are generally defined as:
 * _username_ - When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.
 
 
-# Defining a fixed response mock
+## Defining a fixed response mock
 |Parameter|As|Description|
 |:---|:---:|:---|
 |adviceId|Query|The id assigned to this mock|

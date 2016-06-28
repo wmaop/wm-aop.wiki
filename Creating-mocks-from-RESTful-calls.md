@@ -22,24 +22,27 @@ When supplying query parameters _ensure that correctly URL escaping is applied, 
 For each interaction below, the parameter name has a description and how it must be supplied, e.g as a _Query_ param on the URL or as the _Body_ of the request.
 
 The parameters are generally defined as:
-* _adviceId_ - Used to identify the advice (Ie, the mock, assertion, etc) either set up or retrieved.
+* _adviceId_ - Used to identify the advice (Ie, the mock, assertion, etc) either set up or retrieved.  This is usually  applied as the resource id on the path as the next part of the URL after the RESTful service, e.g defining a mock with an adviceId of _myAdviceID_ would be ``/rest/org/wmaop/define/fixedResponse/_myAdviceID_?serviceName=etc...``
 * _serviceName_ - Fully qualified name of the service such as _org.wmaop.foo:bar_, as you'd see from copy and pasting the service from Designer into a text field.
 * _condition_ - A JEXL pipeline expression to test whether this mock is applicable.  See [Pipeline Expressions Using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for details on how to define the expressions.
 * _interceptPoint_ - The point of interception and one of either _before_, _invoke_ or _after_ (Case insensitive)
 * scope - The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)
 * _username_ - When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.
 
+Each applicable service call is described below along with a snippet from SoapUI to give an example interaction.
 
 ## Defining a fixed response mock
 |Parameter|As|Description|
 |:---|:---:|:---|
-|adviceId|Query|The id assigned to this mock|
+|adviceId|Path|The id assigned to this mock|
 |serviceName|Query|Fully qualified name of the service|
 |condition|Query|The pipeline condition|
 |interceptPoint|Query|The point of interception|
 |scope|Query|The scope|
 |username|Query|The user to which this applies, only required when scope is USER|
 | |Body|The IData XML used as the result of interacting with this mock|
+
+
 
 
 

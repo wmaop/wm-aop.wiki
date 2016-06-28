@@ -1,3 +1,9 @@
+# Registering and Unregistering Scenarios
+
+* To register a scenario, call your server with a POST to:  ``/rest/org/wmaop/define/scenario``   e.g:   ``http://localhost:5555/rest/org/wmaop/define/scenario``  and the body containing the scenario.
+* To unregister a single scenario, make a DELETE request with ``/rest/org/wmaop/define/scenario/\<\<scenario id\>\>``   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
+
+
 # Structure of the XML scenario
 ![XML structure for defining mocks](images/xsd.png)
 

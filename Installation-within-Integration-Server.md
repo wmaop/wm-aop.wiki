@@ -6,7 +6,7 @@ Installation requires the placing of three jar files into the IS lib/jars direct
 The jar files required are
 * wm-aop [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)
 * wm-aop-util [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop-util/_latestVersion)
-* [commons-jexl-2.1.1.jar](http://central.maven.org/maven2/org/apache/commons/commons-jexl/2.1.1/commons-jexl-2.1.1.jar)
+* [commons-jexl3-3.0.jar](http://central.maven.org/maven2/org/apache/commons/commons-jexl3/3.0/commons-jexl3-3.0.jar)
 
 Edit the file _SoftwareAG/IntegrationServer/config/invokemanager.cnf_   (For 9.8 and onwards, again edit in the instance directory, e.g. _SoftwareAG/IntegrationServer/instances/default/config/invokemanager.cnf_ )  and replace with this content:
 

@@ -56,4 +56,4 @@ Installation process.  Please ensure you use the latest versions when performing
 
 # Getting Help #
 
-Here to help so drop an email with your questions and feedback to richard@sysgen.co.uk
+Here to help so drop an email with your questions and feedback to info@wmaop.org

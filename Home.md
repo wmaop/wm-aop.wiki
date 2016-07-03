@@ -21,7 +21,7 @@ WmAOP is an Aspect Oriented style framework for Software AG webMethods that allo
 ## Latest versions
 * wm-aop [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)
 * wm-aop-util [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop-util/_latestVersion)
-* [commons-jexl-2.1.1.jar](http://central.maven.org/maven2/org/apache/commons/commons-jexl/2.1.1/commons-jexl-2.1.1.jar)
+* [commons-jexl3-3.0.jar](http://central.maven.org/maven2/org/apache/commons/commons-jexl3/3.0/commons-jexl3-3.0.jar)
 
 * wm-jbehave [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-jbehave/images/download.svg) ](https://bintray.com/wmaop/maven/wm-jbehave/_latestVersion)
 

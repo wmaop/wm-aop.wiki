@@ -30,7 +30,7 @@ The XML structure is:
 The schema for the structure is [located in bddSchema.xsd](https://raw.githubusercontent.com/wmaop/wm-aop/master/src/main/xsd/bddSchema.xsd)
 
 # Scope of the interaction
-Specifying the <scope> element allows the scenario to be restricted to a user, session or applicable globally.
+Specifying the _\<scope>_ element allows the scenario to be restricted to a user, session or applicable globally.
 
 To limit the scope to the current browser (Or tool) session, specify:
 ````

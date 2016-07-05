@@ -28,6 +28,7 @@ The parameters are generally defined as:
 * _interceptPoint_ - The point of interception and one of either _before_, _invoke_ or _after_ (Case insensitive)
 * scope - The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)
 * _username_ - When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.
+* _calledBy_ - The service, package or namespace which called this service used to restrict interaction based on the call stack - Ie, any service in the call stack which matches this declaration.  Examples could be: _OrgWmAOP_ for the package; _org.wmaop.pub_ for a namespace; or the fully qualified service _org.wmaop.pub:foo_
 
 Each applicable service call is described below along with a snippet from SoapUI to give an example interaction.
 

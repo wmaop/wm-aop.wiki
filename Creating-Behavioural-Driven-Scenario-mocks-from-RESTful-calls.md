@@ -13,6 +13,9 @@ Mocks are created with a Behaviour Driven approach to their declaration.   Each 
 The XML structure is:
 ````
 <scenario id="... scenario identifier...">
+    <scope>
+        ....scope...
+    </scope>
     <given>
         ...service..
     </given>
@@ -25,6 +28,32 @@ The XML structure is:
 ````
 
 The schema for the structure is [located in bddSchema.xsd](https://raw.githubusercontent.com/wmaop/wm-aop/master/src/main/xsd/bddSchema.xsd)
+
+# Scope of the interaction
+Specifying the <scope> element allows the scenario to be restricted to a user, session or applicable globally.
+
+To limit the scope to the current browser (Or tool) session, specify:
+````
+    <scope>
+        <session/>
+    </scope>
+''''
+
+If the session is for any user or interaction use the global scope:
+````
+    <scope>
+        <global/>
+    </scope>
+''''
+
+Where the scenario is only applicable to a particular user, specify the user scope with the associated username:
+````
+    <scope>
+        <user username="Administrator"/>
+    </scope>
+''''
+
+When no scope is specified, _the default is user scope for the current user_  Ie, the user which was used to authenticate when defining the scenario.
 
 # Specifying the service
 In detail, the options for the _given_ service are:

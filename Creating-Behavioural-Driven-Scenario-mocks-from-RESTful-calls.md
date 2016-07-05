@@ -37,21 +37,21 @@ To limit the scope to the current browser (Or tool) session, specify:
     <scope>
         <session/>
     </scope>
-''''
+````
 
 If the session is for any user or interaction use the global scope:
 ````
     <scope>
         <global/>
     </scope>
-''''
+````
 
 Where the scenario is only applicable to a particular user, specify the user scope with the associated username:
 ````
     <scope>
         <user username="Administrator"/>
     </scope>
-''''
+````
 
 When no scope is specified, _the default is user scope for the current user_  Ie, the user which was used to authenticate when defining the scenario.
 

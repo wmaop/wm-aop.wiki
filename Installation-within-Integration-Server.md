@@ -40,7 +40,7 @@ After making the change restart the server.
 
 * OrgWmAOP [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOP/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOP/_latestVersion)
 
-To test and verify the correct installation, install the [OrgWmAOP](https://github.com/wmaop/OrgWmAOP) package within IS then invoke the verify service on the server with _http://localhost:5555/rest/org.wmaop.verify_   changing the host and port appropriately.   If installed correctly you should see:
+To test and verify the correct installation, install the [OrgWmAOP](https://github.com/wmaop/OrgWmAOP) package within IS but simply unzipping to the packages directory or by any other means, then invoke the verify service on the server with _http://localhost:5555/rest/org.wmaop.verify_   changing the host and port appropriately.   If installed correctly you should see:
 ````
 status	Mocking framework operational
 ````

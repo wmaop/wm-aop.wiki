@@ -115,7 +115,7 @@ Not specifying the _condition_ is also useful as an 'else' clause where a number
     </when>
 ````
 
-## Executing what you think you are executing..
+## Executing what you think you are executing...
 This example shows that when the interception occurs there are three _when_ statements with the first two based on conditions and the third acting as a default.
 
 If no default is specified, nothing happens - Ie, the intercept occurs but no action is taken so nothing is output or set to the pipeline.  This is particularly important when using _intercepted="invoke"_ in the service because it can result in the real service not being executed (Ie, it's been intercepted) but there's no action taking its place.   Be wary of this when wanting conditional interception.

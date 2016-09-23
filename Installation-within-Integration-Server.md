@@ -35,7 +35,7 @@ If you are licensed and already testing with WmTestSuite you can run both togeth
   </record>
 </IDataXMLCoder>
 ```
-After making the change restart the server.
+After making the change restart the IS server.
 # Installation of the IS support package #
 
 * OrgWmAOP [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOP/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOP/_latestVersion)

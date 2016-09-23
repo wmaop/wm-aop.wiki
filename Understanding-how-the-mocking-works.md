@@ -11,11 +11,11 @@ The AOP framework has a number of key terms which are used to describe behaviour
 
 ## Intercept Points within a service flow
 
-Here we have a sample of flow of three services:
+Here we have a sample three flow service steps.  Imagine they are flow steps within a service, each called one after the other:
 
 ![Service Call Sequence](images/svc-call.png)
 
-Service A is followed by a call to service B then a call to service C in a simple service call process.  These three service calls might be all within a flow service (Say a new flow service into which A, B and C have been added sequentially) or could be one flow service, calling another then calling another (Ie a call stack).
+The execiton of Service A flow step is followed by a call to service B then a call to service C.  These three service calls might be all within a flow service (Say a new flow service into which A, B and C have been added sequentially).
 
 ### Intercept Point - Before
 

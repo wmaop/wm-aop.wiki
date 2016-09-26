@@ -1,4 +1,7 @@
 ## wm-aop
+### 1.1.1 - 26/09/2016
+* Updates for exception handling and sequential, multiple content when setting up a CannedResponse
+
 ### 1.1.0 - 03/07/2016
 * Introduction of scope
 * Update to RESTful services.  Note the change to _enabled_ which is now _state_
@@ -15,6 +18,10 @@
 * General refactoring
 
 ## wm-jbehave
+### 1.1.1 - 26/09/2016
+* Updates for exception handling to allow checking for exception message in the pipeline 
+* Allowed fixed response mock to sequentially return multiple values
+
 ### 1.1.0 - 03/07/2016
 * Update to support latest versions
 

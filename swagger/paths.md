@@ -10,7 +10,49 @@ GET /define/advice/{adviceId}
 
 
 #### Description
-Specify the adviceId to see details of that advice or leave the adviceId null for all registered advices.   Returned values is IData record structure of the
+Specify the adviceId to see details of that advice or leave the adviceId null for all registered advices.   Returned values is an IData record structure. 
+### Example
+If we register a simple mock, such as that shown in define fixedResponse, then with ````GET http://localhost:5555/rest/org/wmaop/define/advice```` we get
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<Values version="2.0">
+    <value name="id">myMockingId</value>
+    <value name="$resourceID">myMockingId</value>
+    <record name="advice" javaclass="com.wm.util.Values">
+        <record name="myMockingId" javaclass="com.wm.util.Values">
+            <value name="adviceId">myMockingId</value>
+            <value name="remit">SessionScope[5cf64a1073db108abcec86e8b9b84830]</value>
+            <record name="pointcut" javaclass="com.wm.util.Values">
+                <record name="flowPositionMatcher" javaclass="com.wm.util.Values">
+                    <value name="id">pub.jms:send</value>
+                    <value name="type">FlowPositionMatcher</value>
+                    <value name="serviceName">pub.jms:send</value>
+                </record>
+                <value name="interceptPoint">INVOKE</value>
+                <record name="pipelineMatcher" javaclass="com.wm.util.Values">
+                    <value name="id">pub.jms:send</value>
+                    <value name="type">AlwaysTrueMatcher</value>
+                </record>
+            </record>
+            <record name="interceptor" javaclass="com.wm.util.Values">
+                <record name="response0" javaclass="com.wm.util.Values">
+                    <value name="fileName">mypipeline.xml</value>
+                    <record name="JMSMessage" javaclass="com.wm.util.Values">
+                        <record name="header" javaclass="com.wm.util.Values">
+                            <value name="JMSCorrelationID">ABC123</value>
+                        </record>
+                    </record>
+                </record>
+                <number name="invokeCount" type="Integer">0</number>
+                <value name="name">CannedResponse:</value>
+                <value name="type">CannedResponseInterceptor</value>
+                <value name="responseSequence">SEQUENTIAL</value>
+            </record>
+            <value name="state">ENABLED</value>
+        </record>
+    </record>
+</Values>
+````
 
 
 #### Parameters

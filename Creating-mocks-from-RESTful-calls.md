@@ -9,8 +9,8 @@ Note that you must have performed the installation of the _wm-aop_ framework wit
 ## Resetting and unregistering mocks
 * To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to ``/rest/org/wmaop/reset?scope=ALL``   Note the use of the _ALL_ scope which removes Global, Session and User scoped mocks, etc.  This should be used with caution on a shared server as it potentially disrupts other users that may be relying on their own mocks.
 * Selective resetting, based on scope is by specifying the scope as a query parameter, E.g. ``/rest/org/wmaop/reset?scope=SESSION`` or when a user scope is specified for the current authenticated user ``/rest/org/wmaop/reset?scope=USER``
-* Disable mocking without unregistering by using a GET call to the path ``/rest/org/wmaop/enabled/false``  Note this is a disabling of all mocks irrespective of scope.
-* Re-enable with ``/rest/org/wmaop/enabled/true``   and see the current state with ``/rest/org/wmaop/enabled``
+* Disable mocking without unregistering by using a GET call to the path ``/rest/org/wmaop/state?enabled=false``  Note this is a disabling of all mocks irrespective of scope.
+* Re-enable with ``/rest/org/wmaop/state?enabled=true``   and see the current state with ``/rest/org/wmaop/state``
 
 When writing tests it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step, using the scopes applicable.
 

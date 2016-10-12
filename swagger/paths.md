@@ -11,8 +11,9 @@ GET /define/advice/{adviceId}
 
 #### Description
 Specify the adviceId to see details of that advice or leave the adviceId null for all registered advices.   Returned values is an IData record structure. 
-### Example
-If we register a simple mock, such as that shown in define fixedResponse, then with ````GET http://localhost:5555/rest/org/wmaop/define/advice```` we get
+#### Example
+If we register a simple mock, such as that shown in define fixedResponse, then with
+````GET http://localhost:5555/rest/org/wmaop/define/advice```` we receive:
 ````
 <?xml version="1.0" encoding="UTF-8"?>
 <Values version="2.0">

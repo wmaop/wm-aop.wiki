@@ -2,7 +2,7 @@
 Sometimes, simplistic mocks are not sufficient and more complex behaviour is required.  The framework allows the creation of a _scenario_ which allows the definition of conditions on when to trigger the mock and the type of response that's required.   The structure is such that different outputs from the mock can occur based on pipeline values and the sequence of data returned can be varied.   This provides equivalent behaviour to that seen when using [wm-jbehave unit testing](Syntax-for-creating-JBehave-stories).
 
 # Defining the inputs
-Mocks are created with a Behaviour Driven approach to their declaration.   Each scenario details the _given_ service which will be intercepted and _when_ the condition occurs _then_ the mock returns data to the pipeline.   Its also possible for default behaviour to happen when there is no condition or match occurs.
+Secenarios are created with a Behaviour Driven approach to their declaration.  Within each exist configuration of the _given_ service which will be intercepted and _when_ the condition occurs _then_ the mock returns data to the pipeline or performs other required actions.   Its also possible for default behaviour to happen when there is no condition or no match occurs.
 
 The XML structure is:
 ````

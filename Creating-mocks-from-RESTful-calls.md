@@ -30,20 +30,4 @@ The parameters are generally defined as:
 * _username_ - When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.
 * _calledBy_ - The service, package or namespace which called this service used to restrict interaction based on the call stack - Ie, any service in the call stack which matches this declaration.  Examples could be: _OrgWmAOP_ for the package; _org.wmaop.pub_ for a namespace; or the fully qualified service _org.wmaop.pub:foo_
 
-Each applicable service call is described below along with a snippet from SoapUI to give an example interaction.
-
-## Defining a fixed response mock
-|Parameter|As|Description|
-|:---|:---:|:---|
-|adviceId|Path|The id assigned to this mock|
-|serviceName|Query|Fully qualified name of the service|
-|condition|Query|The pipeline condition|
-|interceptPoint|Query|The point of interception|
-|scope|Query|The scope|
-|username|Query|The user to which this applies, only required when scope is USER|
-| |Body|The IData XML used as the result of interacting with this mock|
-
-
-
-
-
+**See the [API page](paths) for full details of each operation**

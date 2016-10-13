@@ -15,11 +15,9 @@ Note that you must have performed the installation of the _wm-aop_ framework wit
 When writing tests it is good practice to send a _/rest/org/wmaop/reset_  as the first and last step, using the scopes applicable.
 
 ## Defining and querying with RESTful interaction
-The framework allows the definition of mocks, assertions, etc using RESTful interactions and supplying parameters as part of the query and responses as the body.   
+The framework allows the definition of mocks, assertions, etc using RESTful operations and supplying parameters as part of the query and structured input as the body.   
 
-When supplying query parameters _ensure that correctly URL escaping is applied, e.g. spaces are encoded as %20 etc._
-
-For each interaction below, the parameter name has a description and how it must be supplied, e.g as a _Query_ param on the URL or as the _Body_ of the request.
+When supplying query parameters _ensure that correct URL escaping is applied, e.g. spaces are encoded as %20 etc._
 
 The parameters are generally defined as:
 * _adviceId_ - Used to identify the advice (Ie, the mock, assertion, etc) either set up or retrieved.  This is usually  applied as the resource id on the path as the next part of the URL after the RESTful service, e.g defining a mock with an adviceId of _myAdviceID_ would be ``/rest/org/wmaop/define/fixedResponse/_myAdviceID_?serviceName=etc...``
@@ -30,4 +28,4 @@ The parameters are generally defined as:
 * _username_ - When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.
 * _calledBy_ - The service, package or namespace which called this service used to restrict interaction based on the call stack - Ie, any service in the call stack which matches this declaration.  Examples could be: _OrgWmAOP_ for the package; _org.wmaop.pub_ for a namespace; or the fully qualified service _org.wmaop.pub:foo_
 
-**See the [API page](paths) for full details of each operation**
+**View the [API page](paths) for full details of each operation**

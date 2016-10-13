@@ -29,7 +29,7 @@ The schema for the structure is [located in bddSchema.xsd](https://raw.githubuse
 # Registering and Unregistering Scenarios
 
 * To register a scenario, call your server with a POST to:  ``/rest/org/wmaop/define/scenario``   e.g:   ``http://localhost:5555/rest/org/wmaop/define/scenario``  and the body containing the scenario.
-* To unregister a single scenario, make a DELETE request with ``/rest/org/wmaop/define/scenario/\<\<scenario id\>\>``   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
+* To unregister a single scenario, make a DELETE request with ``/rest/org/wmaop/define/scenario/{scenarioId}``   e.g. _/rest/org/wmaop/define/scenario/mockjmssend_
 
 # Scope of the interaction
 Specifying the _\<scope>_ element allows the scenario to be restricted to a user, session or applicable globally.

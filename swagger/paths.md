@@ -129,9 +129,9 @@ POST http://localhost:5555/rest/org/wmaop/define/assertion/postAddingNumbersAsse
 |---|---|---|---|---|
 |**Path**|**adviceId**  <br>*required*|The ID of the assertion which also forms its adviceId|string||
 |**Query**|**condition**  <br>*optional*|A JEXL pipeline expression to test whether this assertion is applicable. See [Pipeline Expressions Using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for details on how to define the expressions.|string||
-|**Query**|**interceptPoint**  <br>*optional*|The point of interception and either _before_, _invoke_ or _after_ (Case insensitive).  Assertions are generally set either _before_ or _after_ a service.  Setting to _invoke_ will replace the service with the assertion, effectively eliminating the original service and having no effect on the pipeline.|string||
+|**Query**|**interceptPoint**  <br>*required*|The point of interception and either _before_, _invoke_ or _after_ (Case insensitive).  Assertions are generally set either _before_ or _after_ a service.  Setting to _invoke_ will replace the service with the assertion, effectively eliminating the original service and having no effect on the pipeline.|string||
 |**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string||
-|**Query**|**serviceName**  <br>*optional*|Fully qualified name of the service which this assertion will interact with|string||
+|**Query**|**serviceName**  <br>*required*|Fully qualified name of the service which this assertion will interact with|string||
 |**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string||
 
 
@@ -156,14 +156,13 @@ The assertion (And mock) lookup uses the adviceId as a prefix rather than an exa
 #### Example
 Making a request for the assertion name of _myMockingId_:
 ````
-GET http://localhost:5555/rest/org/wmaop/define/assertion/myMockingId
+GET http://localhost:5555/rest/org/wmaop/define/assertion/myAssertion
 ````
 Gives the response of:
 ````
 <?xml version="1.0" encoding="UTF-8"?>
 <Values version="2.0">
-    <value name="adviceId">PostAddAssertion</value>
-    <value name="$resourceID">PostAddAssertion</value>
+    <value name="adviceId">myAssertion</value>
     <number name="invokeCount" type="Integer">0</number>
 </Values>
 ````
@@ -220,11 +219,28 @@ POST /define/exception/{adviceId}
 ```
 
 
+#### Description
+Testing of behaviour should include negative paths where exceptional circumstances need handling and exeception handling requires execution. Instead of a service executing, its possible to raise an exception instead thereby simulating a failure.
+
+Exceptions defined this way are assertable and so can be checked using GET /define/assertion/{assertionId}
+#### Example
+Preventing the _pub.jms:send_ service from opperating instead an _java.lang.UnsupportedOperationException_ is thrown.  In this example, no scope is supplied so the effect is global across IS.
+````
+POST http://localhost:5555/rest/org/wmaop/define/exception/myExceptionId?serviceName=pub.jms%3Asend&interceptPoint=invoke&exception=java.lang.UnsupportedOperationException
+````
+
+
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
 |**Path**|**adviceId**  <br>*required*|The ID of the exception|string||
+|**Query**|**condition**  <br>*optional*|A JEXL pipeline expression to test whether this assertion is applicable. Useful to raise an exception instead of the service on a particular pipeline state or to raise an exception after as service is called, etc.  See [Pipeline Expressions Using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for details on how to define the expressions.|string||
+|**Query**|**exception**  <br>*required*|The full classname of the exception to raise, such as _java.lang.RuntimeException_ or _com.wm.app.b2b.server.ServiceException_.  The exception class name must be any java class that is Throwable and have a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions)|string||
+|**Query**|**interceptPoint**  <br>*required*|The point to raise the exception and either _before_, _invoke_ or _after_ (Case insensitive).  Setting to _invoke_ will replace the service and trigger an exception instead of the service behaviour.|string||
+|**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string||
+|**Query**|**serviceName**  <br>*required*|Fully qualified name of the service which this exception will interact with|string||
+|**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string||
 
 
 #### Responses

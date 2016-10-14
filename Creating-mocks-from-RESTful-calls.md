@@ -28,4 +28,4 @@ The parameters are generally defined as:
 * _username_ - When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.
 * _calledBy_ - The service, package or namespace which called this service used to restrict interaction based on the call stack - Ie, any service in the call stack which matches this declaration.  Examples could be: _OrgWmAOP_ for the package; _org.wmaop.pub_ for a namespace; or the fully qualified service _org.wmaop.pub:foo_
 
-**View the [API page](paths) for full details of each operation**
+**View the [API page](wmaop-AIP) for full details of each operation**

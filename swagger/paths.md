@@ -130,9 +130,9 @@ POST http://localhost:5555/rest/org/wmaop/define/assertion/postAddingNumbersAsse
 |**Path**|**adviceId**  <br>*required*|The ID of the assertion which also forms its adviceId|string||
 |**Query**|**condition**  <br>*optional*|A JEXL pipeline expression to test whether this assertion is applicable. See [Pipeline Expressions Using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for details on how to define the expressions.|string||
 |**Query**|**interceptPoint**  <br>*required*|The point of interception and either _before_, _invoke_ or _after_ (Case insensitive).  Assertions are generally set either _before_ or _after_ a service.  Setting to _invoke_ will replace the service with the assertion, effectively eliminating the original service and having no effect on the pipeline.|string||
-|**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string||
+|**Query**|**scope**  <br>*optional*|The scope to which this assertion applies and can be either _session_, _user_ or _global_ (Case insensitive)|string|`"user"`|
 |**Query**|**serviceName**  <br>*required*|Fully qualified name of the service which this assertion will interact with|string||
-|**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string||
+|**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string|`"Username that authenticated the request"`|
 
 
 #### Responses
@@ -143,7 +143,7 @@ POST http://localhost:5555/rest/org/wmaop/define/assertion/postAddingNumbersAsse
 
 
 <a name="define-assertion-adviceid-get"></a>
-### Get simplified details of an assertion
+### Get simplified details of an assertion (Or indeed any advice...)
 ```
 GET /define/assertion/{adviceId}
 ```
@@ -222,7 +222,7 @@ POST /define/exception/{adviceId}
 #### Description
 Testing of behaviour should include negative paths where exceptional circumstances need handling and exeception handling requires execution. Instead of a service executing, its possible to raise an exception instead thereby simulating a failure.
 
-Exceptions defined this way are assertable and so can be checked using GET /define/assertion/{assertionId}
+Exceptions defined this way are assertable and so can be checked to verify they've been invoked using ````GET /define/assertion/{assertionId}````
 #### Example
 Preventing the _pub.jms:send_ service from opperating instead an _java.lang.UnsupportedOperationException_ is thrown.  In this example, no scope is supplied so the effect is global across IS.
 ````
@@ -238,16 +238,16 @@ POST http://localhost:5555/rest/org/wmaop/define/exception/myExceptionId?service
 |**Query**|**condition**  <br>*optional*|A JEXL pipeline expression to test whether this assertion is applicable. Useful to raise an exception instead of the service on a particular pipeline state or to raise an exception after as service is called, etc.  See [Pipeline Expressions Using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for details on how to define the expressions.|string||
 |**Query**|**exception**  <br>*required*|The full classname of the exception to raise, such as _java.lang.RuntimeException_ or _com.wm.app.b2b.server.ServiceException_.  The exception class name must be any java class that is Throwable and have a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions)|string||
 |**Query**|**interceptPoint**  <br>*required*|The point to raise the exception and either _before_, _invoke_ or _after_ (Case insensitive).  Setting to _invoke_ will replace the service and trigger an exception instead of the service behaviour.|string||
-|**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string||
+|**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string|`"user"`|
 |**Query**|**serviceName**  <br>*required*|Fully qualified name of the service which this exception will interact with|string||
-|**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string||
+|**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string|`"Username that authenticated the request"`|
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|No Content|
 
 
 <a name="define-exception-adviceid-delete"></a>
@@ -257,18 +257,26 @@ DELETE /define/exception/{adviceId}
 ```
 
 
+#### Description
+Delete an exception by its _adviceId_
+#### Example
+````
+DELETE http://localhost:5555/rest/org/wmaop/define/exception/myExceptionId
+````
+
+
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*required*|The ID of the exception|string||
+|**Path**|**adviceId**  <br>*required*|The adviceId used to register the exception|string||
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|No Content|
 
 
 <a name="define-fixedresponse-adviceid-post"></a>
@@ -278,11 +286,35 @@ POST /define/fixedResponse/{adviceId}
 ```
 
 
+#### Description
+Create a mock of a service to return a value in place of that service.
+#### Example
+Override the _pub.math:addInts_ service so that it always returns a _value_ of 10.
+````
+POST http://localhost:5555/rest/org/wmaop/define/fixedResponse/fixedValue?serviceName=pub.math%3AaddInts&interceptPoint=invoke
+````
+With a body of:
+````
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.data.ISMemDataImpl">
+    <value name="value">10</value>
+  </record>
+</IDataXMLCoder>        
+````
+
+
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*required*|The ID of the fixed response mock|string||
+|**Path**|**adviceId**  <br>*required*|The ID of the assertion which also forms its adviceId|string||
+|**Query**|**calledBy**  <br>*optional*|Only invoked if this parameter matches or prefixes one of the services in the call stack.  Works in combination with condition or on its own and can ensure mock only works when called from a package (Eg _pub.foo_) or specific service (Eg _pub.foo:bar_)|string||
+|**Query**|**condition**  <br>*optional*|A JEXL pipeline expression to test whether this assertion is applicable. See [Pipeline Expressions Using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for details on how to define the expressions.|string||
+|**Query**|**interceptPoint**  <br>*required*|The point of interception and either _before_, _invoke_ or _after_ (Case insensitive).  Mocks are generally set to invoke to replace the service with other behaviour.  Its also possible to use with _before_ or _after_ to insert or overwrite values in the pipeline to modify behaviour.|string||
+|**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string|`"user"`|
+|**Query**|**serviceName**  <br>*required*|Fully qualified name of the service which this mock will interact with|string||
+|**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string|`"Username that authenticated the request"`|
+|**Body**|**body**  <br>*required*|IData which is used to set the pipeline when this mock is executed|string||
 
 
 #### Responses

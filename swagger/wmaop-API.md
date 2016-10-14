@@ -5,6 +5,8 @@
 ## Overview
 wm-aop RESTful API provides the ability to define mocks within webMethods Integration Server.  Note that where _paths_ are shown, they should be prepended with the base path, eg, when looking at /define/advice the actual path you call is /rest/org/wmaop/define/advice
 
+Note that the examples show responses when the _Accept:_ header is set with _text/xml_.   Setting with _application/json_ is similarly valid where suitable for your tooling.  Without the _Accept:_ header you may receive a default response of html.
+
 This documentation is auto-generated from the [Swagger definition of the API](https://github.com/wmaop/wm-aop/blob/master/src/docs/swagger/swagger_wmaop.yaml)
 
 
@@ -107,21 +109,26 @@ DELETE /define/advice/{adviceId}
 
 
 #### Description
-adviceId is mandatory otherwise no delete occurs.
+Delete an advice, reverting back to standard behaviour for that service."
+#### Example
+Deleting an advice with the id of _myMockingId_
+````
+DELETE http://localhost:5555/rest/org/wmaop/define/advice/myMockingId
+````
 
 
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*required*|Id of the advice.  Applies to any form of advice: scenario; exception; fixedResponse; assertion.|string||
+|**Path**|**adviceId**  <br>*required*|Id of the advice.  Applies to any form of advice: scenario; exception; fixedResponse; assertion.  The adviceId is mandatory otherwise no delete occurs.|string||
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|200 Returned in all cases even when no advice exists for the id|No Content|
 
 
 #### Tags
@@ -160,24 +167,43 @@ POST /define/assertion/{adviceId}
 
 
 <a name="define-assertion-adviceid-get"></a>
-### Get details of the assertion
+### Get simplified details of the assertion
 ```
 GET /define/assertion/{adviceId}
 ```
+
+
+#### Description
+Retrieves simplified details of the assertion to allow easy check of the number of times the assertion was invoked when its condition matched (Ie, pipeline state matched the condition applied or pure invokation count where no condition occurs).
+#### Example
+Making a request for the assertion name of _
+````
+http://localhost:5555/rest/org/wmaop/define/assertion/myMockingId
+````
+Gives the response of:
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<Values version="2.0">
+    <value name="adviceId">PostAddAssertion</value>
+    <value name="$resourceID">PostAddAssertion</value>
+    <number name="invokeCount" type="Integer">0</number>
+</Values>
+````
+Note that all registered advices are _assertable_ and as such you can specify any {adviceId} to retrieve its invoke count, e.g. ````GET http://localhost:5555/rest/org/wmaop/define/assertion/myMockingId```` to see an invoke count of the simple mock defined elsewhere here.
 
 
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*required*|The ID of the assertion|string||
+|**Path**|**adviceId**  <br>*required*|The ID of the assertion or any other advice|string||
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|A response indicating the invoke count|[Assertion  Response](#assertion-response)|
 
 
 #### Tags
@@ -458,6 +484,15 @@ POST /state
 
 <a name="definitions"></a>
 ## Definitions
+
+<a name="assertion-response"></a>
+### Assertion  Response
+
+|Name|Description|Schema|
+|---|---|---|
+|**adviceId**  <br>*optional*|ID of the assertion or other advice|string|
+|**invokeCount**  <br>*optional*|Number of times this assertion or advice was invoked|integer(int32)|
+
 
 <a name="status"></a>
 ### status

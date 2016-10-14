@@ -96,13 +96,8 @@ we receive the response of:
 |**200**|IData structure of advices.|No Content|
 
 
-#### Tags
-
-* Default
-
-
 <a name="define-advice-adviceid-delete"></a>
-### Delete an advice
+### ==== Delete an advice
 ```
 DELETE /define/advice/{adviceId}
 ```
@@ -131,11 +126,6 @@ DELETE http://localhost:5555/rest/org/wmaop/define/advice/myMockingId
 |**200**|200 Returned in all cases even when no advice exists for the id|No Content|
 
 
-#### Tags
-
-* Default
-
-
 <a name="define-assertion-adviceid-post"></a>
 ### Create an assertion
 ```
@@ -159,11 +149,6 @@ POST /define/assertion/{adviceId}
 |HTTP Code|Description|Schema|
 |---|---|---|
 |**200**|Status 200|No Content|
-
-
-#### Tags
-
-* Default
 
 
 <a name="define-assertion-adviceid-get"></a>
@@ -206,11 +191,6 @@ Note that all registered advices are _assertable_ and as such you can specify an
 |**200**|A response indicating the invoke count|[Assertion  Response](#assertion-response)|
 
 
-#### Tags
-
-* Default
-
-
 <a name="define-assertion-adviceid-delete"></a>
 ### Delete an assertion by its assertionId
 ```
@@ -230,11 +210,6 @@ DELETE /define/assertion/{adviceId}
 |HTTP Code|Description|Schema|
 |---|---|---|
 |**200**|Status 200|No Content|
-
-
-#### Tags
-
-* Default
 
 
 <a name="define-exception-adviceid-post"></a>
@@ -258,11 +233,6 @@ POST /define/exception/{adviceId}
 |**200**|Status 200|No Content|
 
 
-#### Tags
-
-* Default
-
-
 <a name="define-exception-adviceid-delete"></a>
 ### Delete an exception
 ```
@@ -282,11 +252,6 @@ DELETE /define/exception/{adviceId}
 |HTTP Code|Description|Schema|
 |---|---|---|
 |**200**|Status 200|No Content|
-
-
-#### Tags
-
-* Default
 
 
 <a name="define-fixedresponse-adviceid-post"></a>
@@ -310,11 +275,6 @@ POST /define/fixedResponse/{adviceId}
 |**200**|Status 200|No Content|
 
 
-#### Tags
-
-* Default
-
-
 <a name="define-fixedresponse-adviceid-delete"></a>
 ### Delete a fixed response mock
 ```
@@ -334,11 +294,6 @@ DELETE /define/fixedResponse/{adviceId}
 |HTTP Code|Description|Schema|
 |---|---|---|
 |**200**|Status 200|No Content|
-
-
-#### Tags
-
-* Default
 
 
 <a name="define-scenario-adviceid-post"></a>
@@ -362,11 +317,6 @@ POST /define/scenario/{adviceId}
 |**200**|Status 200|No Content|
 
 
-#### Tags
-
-* Default
-
-
 <a name="define-scenario-adviceid-delete"></a>
 ### Delete a scenario
 ```
@@ -386,11 +336,6 @@ DELETE /define/scenario/{adviceId}
 |HTTP Code|Description|Schema|
 |---|---|---|
 |**200**|Status 200|No Content|
-
-
-#### Tags
-
-* Default
 
 
 <a name="reset-get"></a>
@@ -414,11 +359,6 @@ GET /reset
 |**200**|Status 200|No Content|
 
 
-#### Tags
-
-* Control
-
-
 <a name="state-post"></a>
 ### Set the global state of the framework
 ```
@@ -440,11 +380,6 @@ POST /state
 |**200**|Status 200|No Content|
 
 
-#### Tags
-
-* Default
-
-
 <a name="state-get"></a>
 ### GET /state
 
@@ -453,11 +388,6 @@ POST /state
 |HTTP Code|Description|Schema|
 |---|---|---|
 |**200**|Status 200|No Content|
-
-
-#### Tags
-
-* Default
 
 
 <a name="verify-get"></a>
@@ -473,11 +403,6 @@ POST /state
 #### Produces
 
 * `application/json`
-
-
-#### Tags
-
-* Default
 
 
 

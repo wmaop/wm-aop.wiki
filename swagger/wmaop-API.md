@@ -26,7 +26,7 @@ This documentation is auto-generated from the [Swagger definition of the API](ht
 ## Paths
 
 <a name="define-advice-adviceid-get"></a>
-###  --- ## Get advice details 
+### Get advice details
 ```
 GET /define/advice/{adviceId}
 ```
@@ -97,7 +97,7 @@ we receive the response of:
 
 
 <a name="define-advice-adviceid-delete"></a>
-###  --- ## Delete an advice 
+### Delete an advice
 ```
 DELETE /define/advice/{adviceId}
 ```
@@ -127,7 +127,7 @@ DELETE http://localhost:5555/rest/org/wmaop/define/advice/myMockingId
 
 
 <a name="define-assertion-adviceid-post"></a>
-###  --- ## Create an assertion 
+### Create an assertion
 ```
 POST /define/assertion/{adviceId}
 ```
@@ -192,7 +192,7 @@ Note that all registered advices are _assertable_ and as such you can specify an
 
 
 <a name="define-assertion-adviceid-delete"></a>
-###  --- ## Delete an assertion by its assertionId 
+### Delete an assertion by its assertionId
 ```
 DELETE /define/assertion/{adviceId}
 ```
@@ -213,7 +213,7 @@ DELETE /define/assertion/{adviceId}
 
 
 <a name="define-exception-adviceid-post"></a>
-###  --- ## Create an exception 
+### Create an exception
 ```
 POST /define/exception/{adviceId}
 ```
@@ -234,7 +234,7 @@ POST /define/exception/{adviceId}
 
 
 <a name="define-exception-adviceid-delete"></a>
-###  --- ## Delete an exception 
+### Delete an exception
 ```
 DELETE /define/exception/{adviceId}
 ```
@@ -255,7 +255,7 @@ DELETE /define/exception/{adviceId}
 
 
 <a name="define-fixedresponse-adviceid-post"></a>
-###  --- ## Create a fixed response mock 
+### Create a fixed response mock
 ```
 POST /define/fixedResponse/{adviceId}
 ```
@@ -276,7 +276,7 @@ POST /define/fixedResponse/{adviceId}
 
 
 <a name="define-fixedresponse-adviceid-delete"></a>
-###  --- ## Delete a fixed response mock 
+### Delete a fixed response mock
 ```
 DELETE /define/fixedResponse/{adviceId}
 ```
@@ -297,7 +297,7 @@ DELETE /define/fixedResponse/{adviceId}
 
 
 <a name="define-scenario-adviceid-post"></a>
-###  --- ## Create a scenario 
+### Create a scenario
 ```
 POST /define/scenario/{adviceId}
 ```
@@ -318,7 +318,7 @@ POST /define/scenario/{adviceId}
 
 
 <a name="define-scenario-adviceid-delete"></a>
-###  --- ## Delete a scenario 
+### Delete a scenario
 ```
 DELETE /define/scenario/{adviceId}
 ```
@@ -339,7 +339,7 @@ DELETE /define/scenario/{adviceId}
 
 
 <a name="reset-get"></a>
-###  --- ## Reset the mocking framework based on scope 
+### Reset the mocking framework based on scope
 ```
 GET /reset
 ```
@@ -360,7 +360,7 @@ GET /reset
 
 
 <a name="state-post"></a>
-###  --- ## Set the global state of the framework 
+### Set the global state of the framework
 ```
 POST /state
 ```
@@ -381,11 +381,7 @@ POST /state
 
 
 <a name="state-get"></a>
-###  --- ## Get the global state of the framework 
-```
-GET /state
-```
-
+### GET /state
 
 #### Responses
 

@@ -75,6 +75,15 @@ If we register a simple mock, such as that shown in define fixedResponse, then w
 * Default
 
 
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/advice/string"
+```
+
+
 <a name="define-advice-adviceid-delete"></a>
 ### Delete an advice
 ```
@@ -103,6 +112,15 @@ adviceId is mandatory otherwise no delete occurs.
 #### Tags
 
 * Default
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/advice/string"
+```
 
 
 <a name="define-assertion-adviceid-post"></a>
@@ -135,6 +153,27 @@ POST /define/assertion/{adviceId}
 * Default
 
 
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/assertion/string"
+```
+
+
+##### Request query
+```
+json :
+{
+  "condition" : "string",
+  "interceptPoint" : "string",
+  "scope" : "string",
+  "serviceName" : "string"
+}
+```
+
+
 <a name="define-assertion-adviceid-get"></a>
 ### Get details of the assertion
 ```
@@ -159,6 +198,15 @@ GET /define/assertion/{adviceId}
 #### Tags
 
 * Default
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/assertion/string"
+```
 
 
 <a name="define-assertion-adviceid-delete"></a>
@@ -187,6 +235,15 @@ DELETE /define/assertion/{adviceId}
 * Default
 
 
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/assertion/string"
+```
+
+
 <a name="define-exception-adviceid-post"></a>
 ### Create an exception
 ```
@@ -211,6 +268,15 @@ POST /define/exception/{adviceId}
 #### Tags
 
 * Default
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/exception/string"
+```
 
 
 <a name="define-exception-adviceid-delete"></a>
@@ -239,6 +305,15 @@ DELETE /define/exception/{adviceId}
 * Default
 
 
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/exception/string"
+```
+
+
 <a name="define-fixedresponse-adviceid-post"></a>
 ### Create a fixed response mock
 ```
@@ -263,6 +338,15 @@ POST /define/fixedResponse/{adviceId}
 #### Tags
 
 * Default
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/fixedResponse/string"
+```
 
 
 <a name="define-fixedresponse-adviceid-delete"></a>
@@ -291,6 +375,15 @@ DELETE /define/fixedResponse/{adviceId}
 * Default
 
 
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/fixedResponse/string"
+```
+
+
 <a name="define-scenario-adviceid-post"></a>
 ### Create a scenario
 ```
@@ -315,6 +408,15 @@ POST /define/scenario/{adviceId}
 #### Tags
 
 * Default
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/scenario/string"
+```
 
 
 <a name="define-scenario-adviceid-delete"></a>
@@ -343,6 +445,15 @@ DELETE /define/scenario/{adviceId}
 * Default
 
 
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/define/scenario/string"
+```
+
+
 <a name="reset-get"></a>
 ### Reset the mocking framework based on scope
 ```
@@ -367,6 +478,24 @@ GET /reset
 #### Tags
 
 * Control
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/reset"
+```
+
+
+##### Request query
+```
+json :
+{
+  "scope" : "string"
+}
+```
 
 
 <a name="state-post"></a>
@@ -395,6 +524,24 @@ POST /state
 * Default
 
 
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/state"
+```
+
+
+##### Request query
+```
+json :
+{
+  "enabled" : "string"
+}
+```
+
+
 <a name="state-get"></a>
 ### GET /state
 
@@ -408,6 +555,15 @@ POST /state
 #### Tags
 
 * Default
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/state"
+```
 
 
 <a name="verify-get"></a>
@@ -428,6 +584,26 @@ POST /state
 #### Tags
 
 * Default
+
+
+#### Example HTTP request
+
+##### Request path
+```
+json :
+"/verify"
+```
+
+
+#### Example HTTP response
+
+##### Response 200
+```
+json :
+{
+  "status" : "string"
+}
+```
 
 
 

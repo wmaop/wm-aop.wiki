@@ -3,7 +3,9 @@
 
 <a name="overview"></a>
 ## Overview
-wmaop RESTful API provides the ability to define mocks within webMethods Integration Server.
+wm-aop RESTful API provides the ability to define mocks within webMethods Integration Server.  Note that where _paths_ are shown, they should be prepended with the base path, eg, when looking at /define/advice the actual path you call is /rest/org/wmaop/define/advice
+
+This documentation is auto-generated from the [Swagger definition of the API](https://github.com/wmaop/wm-aop/blob/master/src/docs/swagger/swagger_wmaop.yaml)
 
 
 ### Version information
@@ -32,7 +34,10 @@ GET /define/advice/{adviceId}
 Specify the adviceId to see details of that advice or leave the adviceId null for all registered advices.   Returned values is an IData record structure. 
 #### Example
 If we register a simple mock, such as that shown in define fixedResponse, then with
-````GET http://localhost:5555/rest/org/wmaop/define/advice```` we receive:
+````
+GET http://localhost:5555/rest/org/wmaop/define/advice/myMockinId
+````
+we receive the response of:
 ````
 <?xml version="1.0" encoding="UTF-8"?>
 <Values version="2.0">
@@ -86,7 +91,7 @@ If we register a simple mock, such as that shown in define fixedResponse, then w
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|IData structure of advices.|No Content|
 
 
 #### Tags

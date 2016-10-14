@@ -7,7 +7,7 @@
 
 |Name|Description|Schema|
 |---|---|---|
-|**status**  <br>*required*|Should show 'Mocking framework operational' if everything is ok  <br>**Example** : `"string"`|string|
+|**status**  <br>*required*|Should show 'Mocking framework operational' if everything is ok|string|
 
 
 

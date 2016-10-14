@@ -3,7 +3,7 @@
 * [Installation within Integration Server](Installation-within-Integration-Server)
 * [Creating mocks from RESTful calls](Creating-mocks-from-RESTful-calls)
 * [Creating Behavioural Driven Scenario mocks from RESTful calls](Creating-Behavioural-Driven-Scenario-mocks-from-RESTful-calls)
-* [RESTful API](paths)
+* [RESTful API](wmaop-API)
 * [Framework design](Framework-design)
 * [Building from Source](Building-from-source)
 * [Release Notes](Release-Notes)

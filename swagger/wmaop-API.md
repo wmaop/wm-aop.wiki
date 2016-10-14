@@ -37,7 +37,7 @@ Specify the adviceId to see details of that advice or leave the adviceId null fo
 #### Example
 If we register a simple mock, such as that shown in define fixedResponse, then with
 ````
-GET http://localhost:5555/rest/org/wmaop/define/advice/myMockinId
+GET http://localhost:5555/rest/org/wmaop/define/advice/myMockingId
 ````
 we receive the response of:
 ````
@@ -133,15 +133,29 @@ POST /define/assertion/{adviceId}
 ```
 
 
+#### Description
+Firing mocks and testing pipeline values might be enough to satisfy you that the test has worked, but sometimes its useful to know that a particular service has been invoked and how many times (Eg, if the service has iterated some data, did it action the correct number?). Its also useful to know if a service has produced the expected output but it might not be possible to check the eventual pipeline contents due to values being dropped, etc.
+
+Using Assertions allows you to 'peek' at the pipeline and check that something has happend. Just like mocks, assertions can have conditions applied to them so that the assertion only registers as invoked if the condition is met.
+
+Note that you only need assertions when checking flow through a service, usually before or after a particular service of interest is invoked. If you want to check that your mocks have fired, use a GET /define/assertion/{adviceId} on a mock for a summary of its invokation count
+#### Example
+Creating an assertion called _postAddingNumbersAssertion_ which is invoked _after_ the _serviceName_ of _pub.math:addInts is called and the pipeline _condition_ is that the _value_ in the pipeline is 9.   Note that the URL is fully URL encoded to escape the spaces, colons and equals symbols.  Failure to correctly encode the URL will lead to incorrect behaviour.
+````
+POST http://localhost:5555/rest/org/wmaop/define/assertion/postAddingNumbersAssertion?serviceName=pub.math%3AaddInts&condition=value%20%3D%3D%209&interceptPoint=AFTER
+````
+
+
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*required*|The ID of the assertion|string||
-|**Query**|**condition**  <br>*optional*||string||
-|**Query**|**interceptPoint**  <br>*optional*||string||
-|**Query**|**scope**  <br>*optional*||string||
-|**Query**|**serviceName**  <br>*optional*||string||
+|**Path**|**adviceId**  <br>*required*|The ID of the assertion which also forms its adviceId|string||
+|**Query**|**condition**  <br>*optional*|A JEXL pipeline expression to test whether this assertion is applicable. See [Pipeline Expressions Using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for details on how to define the expressions.|string||
+|**Query**|**interceptPoint**  <br>*optional*|The point of interception and either _before_, _invoke_ or _after_ (Case insensitive).  Assertions are generally set either _before_ or _after_ a service.  Setting to _invoke_ will replace the service with the assertion, effectively eliminating the original service and having no effect on the pipeline.|string||
+|**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string||
+|**Query**|**serviceName**  <br>*optional*|Fully qualified name of the service which this assertion will interact with|string||
+|**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string||
 
 
 #### Responses
@@ -152,7 +166,7 @@ POST /define/assertion/{adviceId}
 
 
 <a name="define-assertion-adviceid-get"></a>
-###  --- ## Get simplified details of the assertion 
+### Get simplified details of an assertion
 ```
 GET /define/assertion/{adviceId}
 ```
@@ -160,10 +174,12 @@ GET /define/assertion/{adviceId}
 
 #### Description
 Retrieves simplified details of the assertion to allow easy check of the number of times the assertion was invoked when its condition matched (Ie, pipeline state matched the condition applied or pure invokation count where no condition occurs).
+
+The assertion (And mock) lookup uses the adviceId as a prefix rather than an exact match. This allows a combined count for mocks or assertions where they begin with the id.  So, mocks with adviceId's of _adviceMock1_ and _adviceMock2_ count have their counts tallied by looking up _adviceMock_.  For example, you may have one of multiple services called, checking the prefix allows a single test to for an invoke count of 1 to prove that one was invoked.  
 #### Example
-Making a request for the assertion name of _
+Making a request for the assertion name of _myMockingId_:
 ````
-http://localhost:5555/rest/org/wmaop/define/assertion/myMockingId
+GET http://localhost:5555/rest/org/wmaop/define/assertion/myMockingId
 ````
 Gives the response of:
 ````
@@ -188,14 +204,22 @@ Note that all registered advices are _assertable_ and as such you can specify an
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|A response indicating the invoke count|[Assertion  Response](#assertion-response)|
+|**200**|A response indicating the invoke count|[Assertion Response](#assertion-response)|
 
 
 <a name="define-assertion-adviceid-delete"></a>
-### Delete an assertion by its assertionId
+### Delete an assertion
 ```
 DELETE /define/assertion/{adviceId}
 ```
+
+
+#### Description
+Delete an assertion by using its adviceId.
+#### Example
+````
+DELETE http://localhost:5555/rest/org/wmaop/define/assertion/myMockingId
+````
 
 
 #### Parameters
@@ -209,7 +233,7 @@ DELETE /define/assertion/{adviceId}
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 returned in all cases even when adviceId doesnt exist|No Content|
 
 
 <a name="define-exception-adviceid-post"></a>
@@ -411,7 +435,7 @@ POST /state
 ## Definitions
 
 <a name="assertion-response"></a>
-### Assertion  Response
+### Assertion Response
 
 |Name|Description|Schema|
 |---|---|---|

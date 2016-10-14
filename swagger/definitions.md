@@ -3,7 +3,7 @@
 ## Definitions
 
 <a name="assertion-response"></a>
-### Assertion  Response
+### Assertion Response
 
 |Name|Description|Schema|
 |---|---|---|

@@ -501,6 +501,19 @@ POST /state
 ```
 
 
+#### Description
+Used to enable or disable the framework.  Note this doesnt reset any advice so can be used to switch off mocking, verify behaviour and switch mocking back on without having to redefine the mocks.
+
+Initial state on starting the server is disabled.  Registering an advice automatically sets the state to enabled.
+
+Note for convenience, the enabled parameter can also be supplied on the GET so that its easy to enable/disable from a browser, etc.
+#### Example
+Enable the framework.
+````
+POST http://localhost:5555/rest/org/wmaop/state?enabled=true
+````
+
+
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
@@ -516,10 +529,26 @@ POST /state
 
 
 <a name="state-get"></a>
-### GET /state
+### Get the state of the framework
+```
+GET /state
+```
+
 
 #### Description
 Returns state of the framework to show if its operational.
+#### Example
+Newly started server with no mocks defined shows the state as disabled.
+````
+GET http://localhost:5555/rest/org/wmaop/state
+````
+Return a value of:
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<Values version="2.0">
+  <value name="enabled">false</value>
+</Values>
+````
 
 
 #### Responses

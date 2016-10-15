@@ -11,6 +11,14 @@
 |**invokeCount**  <br>*optional*|Number of times this assertion or advice was invoked|integer(int32)|
 
 
+<a name="enabled"></a>
+### enabled
+
+|Name|Description|Schema|
+|---|---|---|
+|**status**  <br>*optional*|Returns 'true' is mocking framework is enabled and operational otherwise 'false' indicating it is switched off and not intercepting calls.|string|
+
+
 <a name="status"></a>
 ### status
 

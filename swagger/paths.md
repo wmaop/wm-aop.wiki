@@ -289,9 +289,9 @@ POST /define/fixedResponse/{adviceId}
 #### Description
 Create a mock of a service to return a value in place of that service.
 #### Example
-Override the _pub.math:addInts_ service so that it always returns a _value_ of 10.
+Override the _pub.math:addInts_ service with a mock which has an assertionId of _fixedValue_ always returns a _value_ of 10.
 ````
-POST http://localhost:5555/rest/org/wmaop/define/fixedResponse/fixedValue?serviceName=pub.math%3AaddInts&interceptPoint=invoke
+POST http://localhost:5555/rest/org/wmaop/define/fixedResponse/fixedValueMock?serviceName=pub.math%3AaddInts&interceptPoint=invoke
 ````
 With a body of:
 ````
@@ -321,7 +321,7 @@ With a body of:
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|No Content|
 
 
 <a name="define-fixedresponse-adviceid-delete"></a>
@@ -329,6 +329,15 @@ With a body of:
 ```
 DELETE /define/fixedResponse/{adviceId}
 ```
+
+
+#### Description
+Delete a fixed response mock using its adviceId.
+#### Example
+Delete the mock named _fixedValueMock_ from the create example:
+````
+DELETE http://localhost:5555/rest/org/wmaop/define/fixedResponse/fixedValueMock
+````
 
 
 #### Parameters
@@ -342,7 +351,7 @@ DELETE /define/fixedResponse/{adviceId}
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|No Content|
 
 
 <a name="define-scenario-adviceid-post"></a>
@@ -352,18 +361,61 @@ POST /define/scenario/{adviceId}
 ```
 
 
+#### Description
+Sometimes, simplistic mocks are not sufficient and more complex mock behaviour is required.  Creation of a scenario mock allows the definition of conditions on when to trigger the mock and the type of response required. The structure is such that different outputs from the mock can occur based on pipeline values and the sequence of data returned can be varied.
+ 
+For full information see the wiki page to [create behavioural driven scenario mocks](https://github.com/wmaop/wm-aop/wiki/Creating-Behavioural-Driven-Scenario-mocks-from-RESTful-calls)
+#### Example
+Create a simple scenario mock with the adviceId of _mockJmsSendTwoAlternatives_ to replace _pub.jms:send_ such that calling it returns two alternate responses each time the service is invoked
+````
+POST http://localhost:5555/rest/org/wmaop/define/scenario
+<scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../main/xsd/bddSchema.xsd" id="mockJmsSendTwoAlternatives">
+    <given>
+        <service intercepted="invoke">pub.jms:send</service>
+    </given>
+    <when id="sendingJmsMessage">
+        <then dispatch="sequential">
+          <return><![CDATA[<IDataXMLCoder version="1.0">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <value name="fileName">mypipeline.xml</value>
+              <record name="JMSMessage" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="header" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="JMSCorrelationID">ABC123</value>
+                </record>
+              </record>
+            </record>
+            </IDataXMLCoder>]]>
+          </return>
+          <return><![CDATA[<IDataXMLCoder version="1.0">
+            <record javaclass="com.wm.data.ISMemDataImpl">
+              <value name="fileName">mypipeline.xml</value>
+              <record name="JMSMessage" javaclass="com.wm.data.ISMemDataImpl">
+                <record name="header" javaclass="com.wm.data.ISMemDataImpl">
+                  <value name="JMSCorrelationID">DEF456</value>
+                </record>
+              </record>
+            </record>
+            </IDataXMLCoder>]]>
+          </return>
+        </then>
+    </when>
+</scenario>        
+````
+
+
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*required*|ID of the scenario.  When creating, overrides the value in the supplied scenario|string||
+|**Path**|**adviceId**  <br>*optional*|adviceId of the scenario.  When present, overrides the value in the <scenario id...> otherwise the id in the scenario is used as the adviceId|string||
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|No Content|
 
 
 <a name="define-scenario-adviceid-delete"></a>
@@ -373,18 +425,27 @@ DELETE /define/scenario/{adviceId}
 ```
 
 
+#### Description
+Delete a scenario mock
+#### Example
+Delete the scenario named _mockJmsSendTwoAlternatives_ from the create example:
+````
+DELETE http://localhost:5555/rest/org/wmaop/define/scenario/mockJmsSendTwoAlternatives
+````
+
+
 #### Parameters
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*required*|ID of the scenario.  When creating, overrides the value in the supplied scenario|string||
+|**Path**|**adviceId**  <br>*required*|using its id, either the adviceId supplied when creating or if not present then the <scenario id...>|string||
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|No Content|
 
 
 <a name="reset-get"></a>
@@ -405,11 +466,11 @@ GET /reset
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|No Content|
 
 
 <a name="state-post"></a>
-### Set the global state of the framework
+### Set the state of the framework
 ```
 POST /state
 ```
@@ -419,28 +480,51 @@ POST /state
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Query**|**enabled**  <br>*required*|true/false|string||
+|**Query**|**enabled**  <br>*required*|true or false to enable or disable the framework|string||
 
 
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|[status](#status)|
 
 
 <a name="state-get"></a>
 ### GET /state
 
+#### Description
+Returns state of the framework to show if its operational.
+
+
 #### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Status 200|No Content|
+|**200**|Status 200 in all cases|[enabled](#enabled)|
 
 
 <a name="verify-get"></a>
-### GET /verify
+### Test the framework is operational
+```
+GET /verify
+```
+
+
+#### Description
+#### Example
+Check the framework is installed correctly:
+````
+GET http://localhost:5555/rest/org/wmaop/verify
+````
+Return a value of:
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<Values version="2.0">
+  <value name="status">Mocking framework operational</value>
+</Values>
+````
+
 
 #### Responses
 

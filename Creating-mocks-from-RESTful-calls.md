@@ -1,10 +1,12 @@
-The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from favourite test tool such as Ready!API, etc.    Some services are for individual registrations, for example a mock or a capture, however trying to define behaviour where multiple things may occur is difficult using those.  To make it easier, it's possible to define a BDD style scenario which is similar to that offered in wm-jbehave and this gives an equivalent level of flexibility while using an XML syntax.
+## Introduction
+The AOP framework has a number of RESTful services that make it possible to create mocks and add other functionality from favourite test tools such as Ready!API, etc.  Using the services its possible to:
+* Define a mock to return data in place of a service or around it.
+* Create assertions to verify if a service has been called.
+*  Create a Behavioural Driven style scenario, similar to that offered in wm-jbehave, to give more complex mock interaction.
 
 ## Enabling testing from your favourite test tool
 
-Use the definitions below to describe the scenario functionality and the individual calls to register and unregister a scenario or reset the mocking.
- 
-Note that you must have performed the installation of the _wm-aop_ framework within Integration Server in order to use this functionality, not just deployed the OrgWmAOP IS package.
+Note that you must have performed the installation of the _wm-aop_ framework within Integration Server in order to use this functionality, not just deployed the OrgWmAOP IS package.  If not already, follow the [installation instructions](Installation-within-Integration-Server) and also make yourself familiar with [understanding how the mocking framework functions and principles of its use](Understanding-how-the-mocking-works)
 
 ## Resetting and unregistering mocks
 * To fully reset which removes all the scenarios/mocks and disables the framework from intercepting, make a GET request to ``/rest/org/wmaop/reset?scope=ALL``   Note the use of the _ALL_ scope which removes Global, Session and User scoped mocks, etc.  This should be used with caution on a shared server as it potentially disrupts other users that may be relying on their own mocks.

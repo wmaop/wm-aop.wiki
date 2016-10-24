@@ -53,6 +53,7 @@ Installation process.  Please ensure you use the latest versions when performing
 
 * If you look in the invokemanager.cnf and the edited line has disappeared after starting IS this indicates that IS didn't find the class.  Check the server.log for [ISS.0015.0002E] or "invokemanager.cnf" to see if it states _class not found_. If so, check paths for jars in correct location (E.g are the jars within the instance's lib/jars, not the server's lib/jars) and look for typos in the class name within the line added to invokemanager.cnf
 * Issues with unfound classes or strange interaction problems can be the result from a mismatch of framework library and package versions.  Ensure you're using the latest of each jar and package if you're having problems.
+* If you're running 9.7 and see the error ``Error occurred while initializing server: java.lang.ClassCastException: org.wmaop.chainprocessor.AOPChainProcessor cannot be cast to java.lang.String`` this is likely due to running an unpatched version of IS.   See PIE-33873 on Empower which indicates there's a fix available in IS_9.7_Core_Fix1 (Or later) to resolve the problem.
 
 # Getting Help #
 

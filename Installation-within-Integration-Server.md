@@ -1,14 +1,14 @@
 # Installation of the server libraries #
 Installation requires the placing of three jar files into the IS lib/jars directory:
-* For 9.0 to 9.7 place them in _SoftwareAG/IntegrationServer/lib/jars_
-* For 9.8 onwards, place them in the _lib/jars_ of the instance e.g _SoftwareAG/IntegrationServer/instances/default/lib/jars_
+* For 9.0 to 9.6 place them in _SoftwareAG/IntegrationServer/lib/jars_
+* For 9.7 onwards, place them in the _lib/jars_ of the instance e.g _SoftwareAG/IntegrationServer/instances/default/lib/jars_
 
 The jar files required are
 * wm-aop [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)
 * wm-aop-util [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop-util/_latestVersion)
 * [commons-jexl3-3.0.jar](http://central.maven.org/maven2/org/apache/commons/commons-jexl3/3.0/commons-jexl3-3.0.jar)
 
-Edit the file _SoftwareAG/IntegrationServer/config/invokemanager.cnf_   (For 9.8 and onwards, again edit in the instance directory, e.g. _SoftwareAG/IntegrationServer/instances/default/config/invokemanager.cnf_ )  and replace with this content:
+Edit the file _SoftwareAG/IntegrationServer/config/invokemanager.cnf_   (For 9.7 and onwards, again edit in the instance directory, e.g. _SoftwareAG/IntegrationServer/instances/default/config/invokemanager.cnf_ )  and replace with this content:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>

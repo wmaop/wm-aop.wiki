@@ -485,8 +485,8 @@ GET /reset
 
 #### Description
 Reset the framework, bulk removing advice's (Mocks, assertions, scenarios) within that scope.  Calling with a scope of:
-* No scope defined - Calling without the scope specified removes advice's registered as _user_ scope for the user making the call and _session_ scoped, again for the current user making the call only - _global_ scoped advice and those for other users (Ie set as _session_ and _user_).  Applicable when running tests in a shared server.
-* ALL - removes all mocks, irrespective of original scope and sets the framework to DISABLED - Effectively removing it from the runtime.
+* No scope defined - Calling without the scope specified removes advice's registered as _user_ scope for the user making the call and _session_ scoped, again for the current user making the call only - _global_ scoped advice and those for other users (Ie set as _session_ and _user_) are left intact.  Applicable when running tests in a shared server.
+* ALL - removes all mocks, irrespective of original scope and sets the framework to DISABLED - Effectively disabling it from the runtime.
 * SESSION - removes advice for the current http session
 * USER - removes advice for the current user that's making the call (Eg, you make the call authenticating as Administrator and all advice registered as _user_ scope for Administrator will be removed.  Applicable on a shared server where each user is interacting with their own user  
 * GLOBAL - removes advice registered as a _global_ scope
@@ -496,7 +496,7 @@ Reset the framework, bulk removing advice's (Mocks, assertions, scenarios) withi
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Query**|**scope**  <br>*optional*|Scope defines the limit to what is reset.  Specifying a scope of ALL resets all scopes and stubs|string||
+|**Query**|**scope**  <br>*optional*|Scope defines the limit to what is reset.  Specifying a scope of ALL resets all scopes and stubs|string|`"No defined scope so removes user and session scoped advice"`|
 
 
 #### Responses

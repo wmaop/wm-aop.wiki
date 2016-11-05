@@ -1,19 +1,21 @@
-# wm-aop
+# wm-aop restful api
 
 
 <a name="overview"></a>
 ## Overview
 wm-aop RESTful API provides the ability to define mocks within webMethods Integration Server.  Note that where _paths_ are shown, they should be prepended with the base path, eg, when looking at /define/advice the actual path you call is /rest/org/wmaop/define/advice
-
 Being familiar with [wm-jbehave stories](https://github.com/wmaop/wm-jbehave/wiki/Syntax-for-creating-JBehave-stories) helps to identify use cases and ways to use the API.
-
 Note that the examples show responses when the _Accept:_ header is set with _text/xml_.   Setting with _application/json_ is similarly valid where suitable for your tooling.  Without the _Accept:_ header you may receive a default response of html.
-
 This documentation is auto-generated from the [Swagger definition of the API](https://github.com/wmaop/wm-aop/blob/master/src/docs/swagger/swagger_wmaop.yaml)
 
 
 ### Version information
 *Version* : 1.1.1
+
+
+### Contact information
+*Contact* : wmaop support  
+*Contact Email* : info@wmaop.org
 
 
 ### URI scheme
@@ -88,7 +90,7 @@ we receive the response of:
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*optional*|Id of the advice.  Applies to any form of advice: scenario; exception; fixedResponse; assertion.|string||
+|**Path**|**adviceId**  <br>*required*|Id of the advice.  Applies to any form of advice: scenario; exception; fixedResponse; assertion.|string||
 
 
 #### Responses
@@ -339,7 +341,7 @@ With a body of:
 |**Query**|**scope**  <br>*optional*|The scope to which this mock applies and can be either _session_, _user_ or _global_ (Case insensitive)|string|`"user"`|
 |**Query**|**serviceName**  <br>*required*|Fully qualified name of the service which this mock will interact with|string||
 |**Query**|**username**  <br>*optional*|When the scope is _user_ the username to which this applies.  If not supplied then the user is assumed to be the authenticated user making the call.|string|`"Username that authenticated the request"`|
-|**Body**|**body**  <br>*required*|IData which is used to set the pipeline when this mock is executed|string||
+|**Body**|**body**  <br>*required*|IData which is used to set the pipeline when this mock is executed|[idata](#idata)||
 
 
 #### Responses
@@ -370,6 +372,33 @@ DELETE http://localhost:5555/rest/org/wmaop/define/fixedResponse/fixedValueMock
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
 |**Path**|**adviceId**  <br>*required*|The ID of the fixed response mock|string||
+
+
+#### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|Status 200 in all cases|No Content|
+
+
+<a name="define-scenario-post"></a>
+### Create a scenario
+```
+POST /define/scenario
+```
+
+
+#### Description
+Create a scenario mock using the <scenario id...> as the adviceId.
+
+For full information see the wiki page to [create behavioural driven scenario mocks](https://github.com/wmaop/wm-aop/wiki/Creating-Behavioural-Driven-Scenario-mocks-from-RESTful-calls)
+
+
+#### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Body**|**body**  <br>*required*|Scenario XML as defined in wiki|[idata](#idata)||
 
 
 #### Responses
@@ -433,7 +462,8 @@ POST http://localhost:5555/rest/org/wmaop/define/scenario
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Path**|**adviceId**  <br>*optional*|adviceId of the scenario.  When present, overrides the value in the <scenario id...> otherwise the id in the scenario is used as the adviceId|string||
+|**Path**|**adviceId**  <br>*required*|adviceId of the scenario.  When present, overrides the value in the <scenario id...> otherwise the id in the scenario is used as the adviceId|string||
+|**Body**|**body**  <br>*required*|Scenario XML as defined in wiki|string||
 
 
 #### Responses
@@ -478,6 +508,15 @@ DELETE http://localhost:5555/rest/org/wmaop/define/scenario/mockJmsSendTwoAltern
 ```
 GET /reset
 ```
+
+
+#### Description
+Reset the framework, bulk removing advice's (Mocks, assertions, scenarios) within that scope.  Calling with a scope of:
+* No scope defined - Calling without the scope specified removes advice's registered as _user_ scope for the user making the call and _session_ scoped, again for the current user making the call only - _global_ scoped advice and those for other users (Ie set as _session_ and _user_).  Applicable when running tests in a shared server.
+* ALL - removes all mocks, irrespective of original scope and sets the framework to DISABLED - Effectively removing it from the runtime.
+* SESSION - removes advice for the current http session
+* USER - removes advice for the current user that's making the call (Eg, you make the call authenticating as Administrator and all advice registered as _user_ scope for Administrator will be removed.  Applicable on a shared server where each user is interacting with their own user  
+* GLOBAL - removes advice registered as a _global_ scope
 
 
 #### Parameters
@@ -590,6 +629,7 @@ Returns a status indicating it is:
 #### Produces
 
 * `application/json`
+* `text/xml`
 
 
 
@@ -612,6 +652,14 @@ Returns a status indicating it is:
 |Name|Description|Schema|
 |---|---|---|
 |**status**  <br>*optional*|Returns 'true' is mocking framework is enabled and operational otherwise 'false' indicating it is switched off and not intercepting calls.|string|
+
+
+<a name="idata"></a>
+### idata
+
+|Name|Description|Schema|
+|---|---|---|
+|**status**  <br>*optional*|IData used to modify the pipeline|string|
 
 
 <a name="status"></a>

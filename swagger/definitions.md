@@ -19,6 +19,14 @@
 |**status**  <br>*optional*|Returns 'true' is mocking framework is enabled and operational otherwise 'false' indicating it is switched off and not intercepting calls.|string|
 
 
+<a name="idata"></a>
+### idata
+
+|Name|Description|Schema|
+|---|---|---|
+|**status**  <br>*optional*|IData used to modify the pipeline|string|
+
+
 <a name="status"></a>
 ### status
 

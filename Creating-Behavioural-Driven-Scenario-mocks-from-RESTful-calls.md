@@ -190,6 +190,23 @@ Where the mock is required to simulate varied behaviour, the _then_ can have a _
 ````
 By changing the _dispatch_ to _sequential_ the _then_ content is returned in order, looping around once all have been supplied.
 
+
+## Adding an assertion
+
+If you want to add an assertion around an existing service (Ie, a real service, not a mock) then you can define an assertion which can be later tested with a separate call.  In this example we can see that an assertion 'PreBarAssertion' is recorded when the condition _foo == 2_ is met before calling _org.wmaop.foo:bar_ 
+
+````
+    <given>
+        <service intercepted="before">org.wmaop.foo:bar</service>
+    </given>
+    <when id="fire On condition" condition='foo == 2'>
+        <then>
+            <assert id="PreBarAssertion"/>
+        </then>
+    </when>
+````
+To check for the assertion, perform a call to GET /define/assertion/{adviceId}  (In this example, the {adviceId} would be _PreBarAssertion_).  See the assertion calls on the [API Page](wmaop-API)
+
 # An example conditional mock
 This example shows the ability to have multiple when conditions and a default behaviour if none of the conditions apply.
 An example, simple service which can be found in OrgWmAOPTest is  _rootSvc_ which sequentially calls svcA -> svcB -> svcC 

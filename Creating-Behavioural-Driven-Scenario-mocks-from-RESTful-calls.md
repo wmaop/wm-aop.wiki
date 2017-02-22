@@ -62,7 +62,7 @@ Where the scenario is only applicable to a particular user, specify the user sco
     </scope>
 ````
 
-When no scope is specified, _the default is user scope for the current user_  Ie, the user which was used to authenticate when defining the scenario.
+When no scope is specified, _the default is user scope for the current user_  Ie, the user which was used to authenticate when defining the scenario.   Generally you shouldn't need to specify the scope as the test will run, set up and tear down within the user scope very quickly so as to make the scope irrelevant (Ie, you're not going to have the opportunity to interact with the generated mocks).
 
 # Specifying the service
 In detail, the options for the _given_ service are:

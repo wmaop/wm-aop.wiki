@@ -82,8 +82,8 @@ The _serviceName_ should be the regular format, copy'n'pasted from Designer, e.g
     </given>
 ````
 
-# When conditions
-One or more when elements can appear in the scenario to determine if the service is intercepted and what the resulting response should be.
+# When 
+One or more when elements can appear in the scenario to determine if the service is intercepted and what the resulting response should be.   A _then_ must always be surrounded by a _when_, even if there is no condition (Ie the _when_ is just a holder and not a conditional to the _then_)
 
 A _when_ consists of two attributes describing an _id_ and optionally a _condition_.  The _id_ provides descriptive detail, shown in the log when the condition is met and thereby giving easy traceability of what's happened when the scenario was executed.  The _condition_ must be a valid JEXL expression.   See [Pipeline expressions using JEXL](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) for more details on how to describe and use expressions to check the pipeline and documents for values.
 

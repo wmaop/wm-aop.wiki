@@ -163,7 +163,7 @@ Contents of the pipeline can be saved to file using the pipelineCapture element 
 ````
 Each time the capture is executed, a count is appended to the file name so that the example above would be _pipelinefile-1.xml_ then _pipelinefile-2.xml_, etc    The ensures that captures are not overwritten.   Note that when the scenario is unregistered, registered again or the AOP framework reset then the count will always commence from 1 and will overwrite the files.   Run your scenario, capture the output then move the files to another location to retain them.
 
-Note that unlike file writing from within IS, the _pipelineCapture_ doesnt need any changes to enable writing.  By default it will write files into the instance directory, e.g. if we have an instance called 'default' then the example above will write to: <softwareag directory>/IntegrationServer/instances/default/pipelinefile-1.xml
+Note that unlike file writing from within IS, the _pipelineCapture_ doesnt need any changes to enable writing.  By default it will write files into the instance directory, e.g. if we have an instance called 'default' then ``<pipelineCapture>pipelinefile.xml</pipelineCapture>`` will write to: <softwareag directory>/IntegrationServer/instances/default/pipelinefile-1.xml.   Directories can be relative to this location or absolute, eg '/tmp/pipelinefile.xml' or '../../../tmp/pipelinefile.xml' etc
 
 ## Returning random content or sequential content
 Where the mock is required to simulate varied behaviour, the _then_ can have a _dispatch_ attribute added to vary the output:

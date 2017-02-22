@@ -21,6 +21,13 @@ The XML structure is:
 </scenario>
 ````
 
+Notable about these elements:
+* _scope_ defines who can see and is affected by the scenario
+* _given_ indicates the services affected within the scope
+* _when_ is a holder for the actions and optionally contains a condition of when to fire the actions.  Note, _when_ is always required to hold the _then_
+* _then_ is an action, be it a setting of data in to the pipeline, pipeline capture, etc.
+* Each scenario has optionally a _scope_, always one _given_ and a _when_, and one or more _then_ actions
+
 The schema for the structure is [located in bddSchema.xsd](https://raw.githubusercontent.com/wmaop/wm-aop/master/src/main/xsd/bddSchema.xsd)
 
 # Structure of the XML scenario

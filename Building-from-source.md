@@ -11,15 +11,16 @@ The projects consist of:
 * OrgWmAOPSample  - An IS Package with samples to get started in understanding options when writing your own tests
 
 # Dependencies
-In the current version, there are wM jar dependencies during the build that you need to register locally, either by loading the jars into your local Maven repository or having a file reference directly to the jars
-* wm-isclient
-* wm-isserver
-* deployer-api
-* wm-g11nutils
-* client-api
-* wsstack-commons
+In the current version, there are wM jar dependencies during the build that you need to register locally, either by loading the jars into your local Maven repository or having a file reference directly to the jars.   The jars are only shipped with the product and therefore cannot be made available through normal download means.   Register the following:
 
-The dependencies are shown in the pom.xml file
+* _wm-isclient_ using SoftwareAG\common\lib\wm-isclient.jar
+* _wm-isserver_ using  SoftwareAG\IntegrationServer\lib\wm-isserver.jar
+* _deployer-api_ using SoftwareAG\WS-Stack\lib\deployer-api-9.10.0.0.jar  (Or the versions)
+* _wm-g11nutils_ using SoftwareAG\common\lib\wm-g11nutils.jar
+* _client-api_ using SoftwareAG\WS-Stack\lib\client-api-9.10.0.0.jar
+* _wsstack-commons_ using SoftwareAG910\WS-Stack\lib\wsstack-commons-9.10.0.0.jar
+
+The dependency structure and versions are shown in the pom.xml file.
 
 # Execution
 For building each of the projects, see their relevant wiki pages for specific details

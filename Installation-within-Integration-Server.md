@@ -4,8 +4,8 @@ Installation requires the placing of three jar files into the IS lib/jars direct
 * For 9.5 onwards, place them in the _lib/jars_ of the instance e.g _SoftwareAG/IntegrationServer/instances/default/lib/jars_
 
 The jar files required are
-* wm-aop [ ![Download](https://api.bintray.com/packages/wm-aop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)
-* wm-aop-util [ ![Download](https://api.bintray.com/packages/wm-aop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop-util/_latestVersion)
+* wm-aop [ ![Download](https://api.bintray.com/packages/wm-aop/maven/wm-aop/images/download.svg) ](https://bintray.com/wm-aop/maven/wm-aop/_latestVersion)
+* wm-aop-util [ ![Download](https://api.bintray.com/packages/wm-aop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wm-aop/maven/wm-aop-util/_latestVersion)
 * [commons-jexl3-3.0.jar](http://central.maven.org/maven2/org/apache/commons/commons-jexl3/3.0/commons-jexl3-3.0.jar)
 
 Edit the file _SoftwareAG/IntegrationServer/config/invokemanager.cnf_   (For 9.5 and onwards, again edit in the instance directory, e.g. _SoftwareAG/IntegrationServer/instances/default/config/invokemanager.cnf_ )  and replace with this content:

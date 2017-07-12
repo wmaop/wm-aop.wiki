@@ -1,32 +1,12 @@
 ## wm-aop
-### 1.1.1 - 26/09/2016
-* Updates for exception handling and sequential, multiple content when setting up a CannedResponse
-
-### 1.1.0 - 03/07/2016
-* Introduction of scope
-* Update to RESTful services.  Note the change to _enabled_ which is now _state_
-
-### 1.0.2 - 06/06/2016
-* Rafactoring to align assertions with general interceptor handling
-* Improved RESTful handling for defining aspect, etc
+### [1.1.2 - 12/07/2017](https://github.com/wmaop/wm-aop/releases/tag/wm-aop-1.1.2)
 
 ## wm-aop-util
-### 1.1.0 - 03/07/2016
-* Update of JEXL to 3.0
-
-### 1.0.1 - 06/06/2016
-* General refactoring
+### [1.1.4 - 12/07/2017](https://github.com/wmaop/wm-aop-util/releases/tag/wm-aop-util-1.1.4)
 
 ## wm-jbehave
-### 1.1.1 - 26/09/2016
-* Updates for exception handling to allow checking for exception message in the pipeline 
-* Allowed fixed response mock to sequentially return multiple values
+### [1.1.2 - 12/07/2017](https://github.com/wmaop/wm-jbehave/releases/tag/wm-jbehave-1.1.2)
 
-### 1.1.0 - 03/07/2016
-* Update to support latest versions
-
-### 1.0.1 - 06/06/2016
-* General refactoring
 
 ## OrgWmAOP
 ### 1.1.0 - 03/07/2016
